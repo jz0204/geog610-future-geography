@@ -501,5 +501,23 @@
     btn.addEventListener('click', () => setClosingStage('prompt'));
   });
 
+  const projectReel = document.getElementById('projectReel');
+  const projectPlaybackBtn = document.getElementById('projectPlaybackBtn');
+  const projectGroup = projectReel.querySelector('.project-reel-group');
+  const repeatedGroup = projectGroup.cloneNode(true);
+  repeatedGroup.setAttribute('aria-hidden', 'true');
+  projectGroup.after(repeatedGroup);
+
+  projectPlaybackBtn.addEventListener('click', () => {
+    const paused = projectReel.classList.toggle('is-paused');
+    projectPlaybackBtn.textContent = paused ? 'Play' : 'Pause';
+  });
+  projectPlaybackBtn.addEventListener('keydown', (event) => {
+    if (event.key === ' ') event.stopPropagation();
+  });
+  projectReel.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') event.stopPropagation();
+  });
+
   renderSlide(currentIndex);
 })();

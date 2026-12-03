@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <div class="deck-shell" id="deckShell">
@@ -652,32 +652,54 @@
               <button class="chrome-btn" data-reset-closing>↺ Back</button>
             </div>
 
-            <div class="final-wrap-grid">
-              <div class="final-box">
-                <span class="section-tag">For Your Own Research</span>
+            <div class="final-box">
+              <div>
                 <h3>What Is the Future of Geography?</h3>
                 <p class="final-q">
                   In your own thesis—or a new space you think geography must study over the next decade—where do you need <strong>AI &amp; speed</strong>, and where do you need <strong>Kwan’s reflexivity</strong> or <strong>MacDonald’s justice lens</strong>?
                 </p>
-                <div class="thank-you-line">Thank you!</div>
               </div>
+              <div class="thank-you-line">Thank you!</div>
+            </div>
 
-              <div class="promo-card">
-                <span class="section-tag">More Projects</span>
-                <h3>Looking for more vibe-coded stuff?</h3>
-                <p>Explore my Earth Observation tools, campus simulators, &amp; spatial experiments on GitHub.</p>
-                <div class="jev-qr-row promo-qr-row">
-                  <img
-                    class="jev-qr-img"
-                    src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;data=https%3A%2F%2Fgithub.com%2Fjz0204"
-                    alt="QR code to Jinyu Zhou GitHub profile"
-                  />
-                  <div class="jev-qr-meta">
-                    <strong>Jinyu Zhou</strong>
-                    <a href="https://github.com/jz0204" target="_blank" rel="noopener" class="mono-link">github.com/jz0204 ↗</a>
+            <div class="final-wrap-grid">
+              <section class="project-showcase" aria-labelledby="projectShowcaseTitle">
+                <div class="project-showcase-head">
+                  <h3 id="projectShowcaseTitle">Mini Games</h3>
+                  <button class="chrome-btn" id="projectPlaybackBtn" aria-controls="projectReel">Pause</button>
+                </div>
+                <div class="project-reel" id="projectReel" role="region" aria-label="Gameplay previews" tabindex="0">
+                  <div class="project-reel-track">
+                    <ul class="project-reel-group" role="list">
+                      <li>
+                        <img src="assets/showcase/tidal-duel.webp" width="800" height="450" alt="" loading="lazy" />
+                        <span>Tidal Duel</span>
+                      </li>
+                      <li>
+                        <img src="assets/showcase/contour-pinball.webp" width="800" height="450" alt="" loading="lazy" />
+                        <span>Contour Pinball</span>
+                      </li>
+                      <li>
+                        <img src="assets/showcase/zombie-rush.webp" width="800" height="450" alt="" loading="lazy" />
+                        <span>Zombie Rush</span>
+                      </li>
+                      <li>
+                        <img src="assets/showcase/eyewall-dispatch.webp" width="800" height="450" alt="" loading="lazy" />
+                        <span>Eyewall Dispatch</span>
+                      </li>
+                      <li>
+                        <img src="assets/showcase/pizza-turf.webp" width="800" height="450" alt="" loading="lazy" />
+                        <span>Pizza Turf</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
-              </div>
+              </section>
+
+              <a class="promo-card" href="https://github.com/jz0204" target="_blank" rel="noopener">
+                <img src="assets/showcase/github-qr.png" width="296" height="296" alt="Scan to open Jinyu Zhou’s GitHub profile" loading="lazy" />
+                <span class="mono-link">github.com/jz0204 ↗</span>
+              </a>
             </div>
           </div>
 
@@ -705,6 +727,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
