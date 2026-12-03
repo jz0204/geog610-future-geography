@@ -706,11 +706,24 @@ h1, h2, h3 {
   color: var(--ink-secondary);
 }
 
-/* Q1 Reflexivity 6-step grid */
-.reflexivity-box {
-  margin-top: 1.5rem;
+/* Q1 Challenges + Reflexivity split */
+.q1-prompt {
+  font-size: 1.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.q1-sub {
+  margin-bottom: 1.15rem;
+  font-size: 1rem;
+}
+
+.q1-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 1.5rem;
   border-top: 1px solid var(--rule-hairline);
   padding-top: 1rem;
+  align-items: start;
 }
 
 .reflexivity-label {
@@ -718,29 +731,57 @@ h1, h2, h3 {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--accent-cobalt);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.q1-label-warn {
+  color: var(--accent-vermilion);
+}
+
+.challenge-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.challenge-list li {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-hairline);
+  border-left: 3px solid var(--accent-vermilion);
+  padding: 0.52rem 0.78rem;
+  font-size: 0.84rem;
+  line-height: 1.38;
+  color: var(--ink-secondary);
+}
+
+.challenge-list li strong {
+  color: var(--ink-primary);
 }
 
 .reflexivity-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.7rem 1.2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem 0.75rem;
 }
 
 .reflex-item {
   background: var(--bg-card);
   border: 1px solid var(--rule-hairline);
-  padding: 0.65rem 0.85rem;
-  font-size: 0.86rem;
-  line-height: 1.4;
+  border-left: 2px solid var(--accent-cobalt);
+  padding: 0.52rem 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.36;
   color: var(--ink-secondary);
 }
 
 .reflex-item strong {
   display: block;
   color: var(--ink-primary);
-  font-size: 0.88rem;
-  margin-bottom: 0.15rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.12rem;
 }
 
 /* Slide 8: JEV Live Embedded Site + QR + Kwan Pros/Cons */
@@ -1376,6 +1417,7 @@ h1, h2, h3 {
   .figure-text-layout,
   .three-stat-row,
   .critique-grid,
+  .q1-split,
   .reflexivity-grid,
   .jev-live-grid,
   .demo-grid,

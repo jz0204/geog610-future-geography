@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <div class="deck-shell" id="deckShell">
@@ -367,26 +367,38 @@
         </div>
       </section>
 
-      <!-- SLIDE 7: Q1 (WITH KWAN'S 6 REFLEXIVITY STEPS) -->
+      <!-- SLIDE 7: Q1 (CHALLENGES + KWAN'S 6 REFLEXIVITY STEPS) -->
       <section class="slide slide-question" data-section="Discussion Q1" data-title="Question 1: Ten Years After Kwan">
         <div class="slide-inner">
           <span class="q-badge">Discussion Question 01</span>
-          <h2 class="question-prompt">
+          <h2 class="question-prompt q1-prompt">
             Kwan wrote <em>Algorithmic Geographies</em> in 2016. A decade later—with massive compute, automated pipelines, and AI—have these problems been solved, and are her reflexivity proposals actively practiced today?
           </h2>
-          <p class="question-sub">
+          <p class="question-sub q1-sub">
             In your own research, what still persists—or has simply moved into a deeper black box?
           </p>
 
-          <div class="reflexivity-box">
-            <span class="reflexivity-label">Kwan’s 6 Steps for Critical Reflexivity (p. 281)</span>
-            <div class="reflexivity-grid">
-              <div class="reflex-item"><strong>1. Compare algorithms</strong>Evaluate how different algorithms change results, omissions, &amp; exclusions.</div>
-              <div class="reflex-item"><strong>2. Match error to scale</strong>Assess whether algorithmic uncertainty is acceptable for the study’s geographic scale.</div>
-              <div class="reflex-item"><strong>3. Validate on subsets</strong>Check algorithms against smaller subsets enriched with ground-truth data.</div>
-              <div class="reflex-item"><strong>4. Pair with small data</strong>Complement big data with surveys or interviews directly from participants.</div>
-              <div class="reflex-item"><strong>5. Test social difference</strong>Verify whether models capture gender, race, &amp; class rather than just urban form.</div>
-              <div class="reflex-item"><strong>6. Audit stability</strong>Check whether platform algorithms change over time and break replicability.</div>
+          <div class="q1-split">
+            <div class="q1-col">
+              <span class="reflexivity-label q1-label-warn">Challenges Raised (pp. 274–281)</span>
+              <ul class="challenge-list">
+                <li><strong>Pre-filtered &amp; opaque data:</strong> Platforms alter/fuzz data before researchers see them (Twitter banding, Prime Meridian gap).</li>
+                <li><strong>Algorithmic uncertainty &amp; error:</strong> Inferential proxies &amp; threshold choices distort trajectories (50% error, ping-pong).</li>
+                <li><strong>Algorithmic dynamics:</strong> Changing commercial algorithms break replicability (Google Flu Trends).</li>
+                <li><strong>Detachment &amp; social omissions:</strong> Massive scale blocks manual checking and lacks gender, race, &amp; class.</li>
+              </ul>
+            </div>
+
+            <div class="q1-col">
+              <span class="reflexivity-label">Reflexivity Proposals (p. 281)</span>
+              <div class="reflexivity-grid q1-reflex-compact">
+                <div class="reflex-item"><strong>1. Compare algorithms</strong>Check how choices alter omissions &amp; results.</div>
+                <div class="reflex-item"><strong>2. Match error to scale</strong>Judge if uncertainty fits the geographic scale.</div>
+                <div class="reflex-item"><strong>3. Validate on subsets</strong>Test algorithms against enriched small subsets.</div>
+                <div class="reflex-item"><strong>4. Pair with small data</strong>Combine big data with participant surveys.</div>
+                <div class="reflex-item"><strong>5. Test social difference</strong>Verify gender, race, &amp; class visibility.</div>
+                <div class="reflex-item"><strong>6. Audit stability</strong>Track whether platform algorithms shift over time.</div>
+              </div>
             </div>
           </div>
         </div>
