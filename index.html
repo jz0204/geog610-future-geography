@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Is the Future of Geography? — GEOG 610 | Jinyu Zhou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="deck-shell" id="deckShell">
+    <!-- Top quiet editorial chrome -->
+    <header class="deck-chrome">
+      <div class="chrome-left">
+        <span class="chrome-course">GEOG 610</span>
+        <span class="chrome-sep">/</span>
+        <span class="chrome-section" id="chromeSection">Introduction</span>
+      </div>
+      <div class="chrome-right">
+        <button class="chrome-btn" id="timerBtn" title="Toggle timer (T)">
+          <span id="timerDisplay">00:00</span>
+        </button>
+        <button class="chrome-btn" id="gridBtn" title="Slide overview (G)">Overview</button>
+        <button class="chrome-btn" id="fullscreenBtn" title="Fullscreen (F)">Fullscreen</button>
+        <span class="slide-counter" id="slideCounter">1 / 14</span>
+      </div>
+    </header>
+
+    <!-- Progress hairline -->
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Main slide viewport -->
+    <main class="slides-viewport" id="slidesViewport">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide is-active" data-section="Introduction" data-title="Cover">
+        <div class="slide-inner cover-layout">
+          <div class="cover-meta">
+            <span>GEOG 610 — Geographic Theory</span>
+            <span>Week 15 Student-Led Discussion</span>
+          </div>
+          <h1 class="cover-title">What Is the Future of Geography?</h1>
+          <div class="cover-rule"></div>
+          <div class="cover-readings">
+            <div class="reading-row">
+              <span class="reading-author">Mei-Po Kwan (2016)</span>
+              <span class="reading-name">Algorithmic Geographies: Big Data, Algorithmic Uncertainty, and the Production of Geographic Knowledge</span>
+            </div>
+            <div class="reading-row">
+              <span class="reading-author">Glen MacDonald (2020)</span>
+              <span class="reading-name">Climate, Capital, Conflict: Geographies of Success or Failure in the Twenty-First Century</span>
+            </div>
+          </div>
+          <div class="cover-footer">
+            <span class="presenter-name">Jinyu Zhou</span>
+            <span class="nav-hint">Press <kbd>→</kbd> or <kbd>Space</kbd> to advance</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: KWAN PIPELINE COMPARISON -->
+      <section class="slide" data-section="Kwan (2016)" data-title="Small Data vs. Big Data Pipeline">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <span class="section-tag">Kwan (2016) · pp. 274–277</span>
+            <h2>From “Data-Driven” to Algorithmic Geographies</h2>
+            <p class="slide-lead">
+              Knowledge generated with big data may be <em>“more an artifact of the algorithms used than the data itself”</em> (p. 274).
+            </p>
+          </div>
+
+          <div class="pipeline-grid">
+            <!-- Small Data -->
+            <div class="pipeline-col">
+              <div class="pipeline-header">
+                <h3>Traditional “Small Data”</h3>
+                <span class="pipeline-sub">Activity-travel diaries &amp; custom surveys</span>
+              </div>
+              <ol class="pipeline-steps">
+                <li>
+                  <strong>1. Theory-led design</strong>
+                  <span>Built to test specific hypotheses with representative samples</span>
+                </li>
+                <li>
+                  <strong>2. Rich sociodemographics</strong>
+                  <span>Captures gender, race, income, travel mode, &amp; trip purpose directly</span>
+                </li>
+                <li>
+                  <strong>3. Direct cleaning &amp; participant check</strong>
+                  <span>Manual inspection; researchers can contact participants to fix errors (p. 276)</span>
+                </li>
+                <li>
+                  <strong>4. Algorithms mostly at analysis</strong>
+                  <span>Transparent equations; cheap to rerun and compare alternative models</span>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Big Data -->
+            <div class="pipeline-col pipeline-col-accent">
+              <div class="pipeline-header">
+                <h3>Big Data</h3>
+                <span class="pipeline-sub">Cell phone logs, smart cards, social media</span>
+              </div>
+              <ol class="pipeline-steps">
+                <li>
+                  <strong>1. Pre-filtered before arrival</strong>
+                  <span>Platform privacy, ranking, &amp; selection algorithms shape raw data first</span>
+                </li>
+                <li>
+                  <strong>2. Limited informational content</strong>
+                  <span>Missing home/work, travel purpose, gender, race, &amp; income</span>
+                </li>
+                <li>
+                  <strong>3. Heavy algorithmic inference</strong>
+                  <span>Computer-coded clustering &amp; filtering must guess missing variables</span>
+                </li>
+                <li>
+                  <strong>4. Detached &amp; non-replicable</strong>
+                  <span>Scale blocks manual auditing; rerunning across billions of rows is prohibitive</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: KWAN TWO REAL-WORLD CASES -->
+      <section class="slide" data-section="Kwan (2016)" data-title="Two Real-World Cases">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <span class="section-tag">Kwan (2016) · p. 277–278</span>
+            <h2>No Big Data Reach Researchers Untainted</h2>
+            <p class="slide-lead">
+              Algorithms mediate the data before spatial analysis even begins—and keep changing behind closed doors.
+            </p>
+          </div>
+
+          <div class="two-col-editorial">
+            <!-- Case 1: Fischer Twitter -->
+            <article class="editorial-panel">
+              <div class="panel-kicker">Case 1 · Pre-Collection Fuzzing</div>
+              <h3>Geotagged Tweets (Fischer, 2014)</h3>
+              <div class="mini-diagram">
+                <svg viewBox="0 0 360 155" class="case-svg" aria-label="Twitter coordinate banding diagram">
+                  <rect x="10" y="10" width="340" height="135" fill="#FAF9F6" stroke="#D7D8D3" />
+                  <!-- Horizontal banding lines -->
+                  <line x1="20" y1="35" x2="340" y2="35" stroke="#D7D8D3" stroke-dasharray="3 3" />
+                  <line x1="20" y1="65" x2="340" y2="65" stroke="#D7D8D3" stroke-dasharray="3 3" />
+                  <line x1="20" y1="95" x2="340" y2="95" stroke="#D7D8D3" stroke-dasharray="3 3" />
+                  <line x1="20" y1="125" x2="340" y2="125" stroke="#D7D8D3" stroke-dasharray="3 3" />
+                  <!-- Prime meridian gap -->
+                  <rect x="166" y="12" width="28" height="131" fill="#B83A2D" fill-opacity="0.09" />
+                  <line x1="180" y1="12" x2="180" y2="143" stroke="#B83A2D" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <!-- Snapped dots along bands (omitting Prime Meridian) -->
+                  <g fill="#1E4D7B">
+                    <circle cx="42" cy="35" r="2.8" /><circle cx="70" cy="35" r="2.8" /><circle cx="110" cy="35" r="2.8" /><circle cx="145" cy="35" r="2.8" />
+                    <circle cx="215" cy="35" r="2.8" /><circle cx="255" cy="35" r="2.8" /><circle cx="305" cy="35" r="2.8" />
+                    <circle cx="55" cy="65" r="2.8" /><circle cx="92" cy="65" r="2.8" /><circle cx="132" cy="65" r="2.8" />
+                    <circle cx="222" cy="65" r="2.8" /><circle cx="272" cy="65" r="2.8" /><circle cx="318" cy="65" r="2.8" />
+                    <circle cx="38" cy="95" r="2.8" /><circle cx="85" cy="95" r="2.8" /><circle cx="152" cy="95" r="2.8" />
+                    <circle cx="210" cy="95" r="2.8" /><circle cx="288" cy="95" r="2.8" />
+                    <circle cx="64" cy="125" r="2.8" /><circle cx="118" cy="125" r="2.8" /><circle cx="148" cy="125" r="2.8" />
+                    <circle cx="235" cy="125" r="2.8" /><circle cx="295" cy="125" r="2.8" />
+                  </g>
+                  <text x="180" y="25" text-anchor="middle" font-size="9.5" fill="#B83A2D" font-family="JetBrains Mono, monospace">Prime Meridian gap</text>
+                  <text x="26" y="52" font-size="9" fill="#4A5565" font-family="Inter, sans-serif">Snapped lat/lon “banding”</text>
+                </svg>
+              </div>
+              <p class="panel-body">
+                Twitter’s privacy-protection algorithms snapped locations to latitude/longitude bands and dropped tweets on London’s Prime Meridian. Fischer then added <strong>two smoothing algorithms</strong> to make maps look “natural.”
+              </p>
+              <p class="panel-takeaway">Map = Twitter’s algorithms × researcher’s algorithms.</p>
+            </article>
+
+            <!-- Case 2: Google Flu Trends -->
+            <article class="editorial-panel">
+              <div class="panel-kicker">Case 2 · Algorithmic Dynamics</div>
+              <h3>Google Flu Trends (Lazer et al., 2014)</h3>
+              <div class="mini-diagram">
+                <svg viewBox="0 0 360 155" class="case-svg" aria-label="Google Flu Trends divergence diagram">
+                  <rect x="10" y="10" width="340" height="135" fill="#FAF9F6" stroke="#D7D8D3" />
+                  <line x1="35" y1="125" x2="335" y2="125" stroke="#4A5565" stroke-width="1" />
+                  <line x1="35" y1="25" x2="35" y2="125" stroke="#4A5565" stroke-width="1" />
+                  <!-- Actual CDC baseline -->
+                  <path d="M 40 112 Q 110 105, 165 82 T 260 72 T 325 96" fill="none" stroke="#1E4D7B" stroke-width="2.2" />
+                  <!-- GFT overshoot -->
+                  <path d="M 40 112 Q 110 102, 165 76 T 252 28 T 325 88" fill="none" stroke="#B83A2D" stroke-width="2.2" stroke-dasharray="5 3" />
+                  <line x1="205" y1="22" x2="205" y2="125" stroke="#4A5565" stroke-dasharray="2 3" />
+                  <text x="210" y="34" font-size="9" fill="#4A5565" font-family="JetBrains Mono, monospace">Search algo tweaked</text>
+                  <text x="262" y="42" font-size="9.5" fill="#B83A2D" font-family="Inter, sans-serif">GFT overshoot</text>
+                  <text x="265" y="92" font-size="9.5" fill="#1E4D7B" font-family="Inter, sans-serif">Observed flu</text>
+                </svg>
+              </div>
+              <p class="panel-body">
+                In 2013, GFT severely mispredicted U.S. flu visits because Google engineers continually modified search algorithms to improve commercial service—turning GFT into an unstable reflection of flu prevalence.
+              </p>
+              <p class="panel-takeaway">Platform studies may not replicate even one year later.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: KWAN INTERACTIVE CELL TOWER + SOCIAL BLIND SPOTS -->
+      <section class="slide" data-section="Kwan (2016)" data-title="Interactive Trajectory Uncertainty">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <span class="section-tag">Kwan (2016) · Figures 1–2 (pp. 278–281)</span>
+            <h2>Passive Cell Phone Data &amp; What Gets Erased</h2>
+          </div>
+
+          <div class="interactive-split">
+            <!-- Interactive SVG replicating Kwan Figs 1 & 2 -->
+            <div class="svg-stage">
+              <div class="svg-controls" role="group" aria-label="Trajectory simulator controls">
+                <button class="ctrl-btn is-selected" data-tower="set1">Tower Set 1 (Red)</button>
+                <button class="ctrl-btn" data-tower="set2">Tower Set 2 (Green)</button>
+                <span class="ctrl-divider"></span>
+                <button class="ctrl-btn is-selected" data-mode="direct">Tower-to-Tower</button>
+                <button class="ctrl-btn" data-mode="snap">Snap to Grid</button>
+                <button class="ctrl-btn" data-mode="pingpong">Ping-Pong Effect</button>
+              </div>
+
+              <svg id="kwanSvg" viewBox="0 0 460 280" class="kwan-svg" aria-label="Interactive cell tower trajectory uncertainty model">
+                <rect x="0" y="0" width="460" height="280" fill="#FAF9F6" stroke="#D7D8D3" />
+                <!-- Street grid -->
+                <g stroke="#DCE6F0" stroke-width="1.2">
+                  <line x1="40" y1="30" x2="420" y2="30" />
+                  <line x1="40" y1="85" x2="420" y2="85" />
+                  <line x1="40" y1="140" x2="420" y2="140" />
+                  <line x1="40" y1="195" x2="420" y2="195" />
+                  <line x1="40" y1="250" x2="420" y2="250" />
+                  <line x1="40" y1="30" x2="40" y2="250" />
+                  <line x1="116" y1="30" x2="116" y2="250" />
+                  <line x1="192" y1="30" x2="192" y2="250" />
+                  <line x1="268" y1="30" x2="268" y2="250" />
+                  <line x1="344" y1="30" x2="344" y2="250" />
+                  <line x1="420" y1="30" x2="420" y2="250" />
+                </g>
+
+                <!-- Actual path (fixed horizontal black arrow) -->
+                <defs>
+                  <marker id="arrowBlack" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#121821" />
+                  </marker>
+                  <marker id="arrowSet1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83A2D" />
+                  </marker>
+                  <marker id="arrowSet2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6B52" />
+                  </marker>
+                </defs>
+
+                <line x1="58" y1="140" x2="396" y2="140" stroke="#121821" stroke-width="2.6" marker-end="url(#arrowBlack)" />
+                <text x="60" y="131" font-size="10.5" font-weight="600" fill="#121821" font-family="Inter, sans-serif">Actual Path (fixed)</text>
+
+                <!-- Dynamic inferred layer populated by JS -->
+                <g id="kwanDynamicLayer"></g>
+              </svg>
+
+              <div class="svg-readout" id="kwanReadout">
+                <span><strong>Mode:</strong> Tower Set 1 · Direct Tower Proxy</span>
+                <span><strong>Result:</strong> Inferred path diverges and overestimates actual distance</span>
+              </div>
+            </div>
+
+            <!-- Right column: Errors & 6 Steps -->
+            <div class="kwan-notes">
+              <div class="note-block">
+                <h3>Measurement Artifacts</h3>
+                <ul>
+                  <li><strong>Proxy error:</strong> Records tower locations, not people; Ahas et al. (2010) showed <strong>50% commute error</strong> from small home/work offsets.</li>
+                  <li><strong>Parameter sensitivity:</strong> Changing stay-point rules (e.g., 300 m / 10 min) reshapes activity patterns.</li>
+                  <li><strong>Missing short trips &amp; ping-pong:</strong> Local trips vanish; stationary phones bounce km between overlapping towers.</li>
+                </ul>
+              </div>
+              <div class="note-block">
+                <h3>Social Omissions &amp; 6 Reflexive Steps (p. 281)</h3>
+                <p>Lack of gender, race, and class data steers research away from pressing social differences.</p>
+                <div class="tag-cloud-mini">
+                  <span>1. Compare algorithms</span>
+                  <span>2. Match error to scale</span>
+                  <span>3. Validate enriched subsets</span>
+                  <span>4. Pair with surveys</span>
+                  <span>5. Test social difference</span>
+                  <span>6. Audit stability</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: MACDONALD PART 1 -->
+      <section class="slide" data-section="MacDonald (2020)" data-title="Climate & Capital Trajectories">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <span class="section-tag">MacDonald (2020) · pp. 2012–2016</span>
+            <h2>The Steepening Slope: Climate &amp; Private Capital</h2>
+          </div>
+
+          <div class="figure-text-layout">
+            <figure class="editorial-figure">
+              <img src="assets/macdonald_fig1.png" alt="MacDonald 2020 Figure 1: RCP 8.5 projections vs GDP and Top 1% to Bottom 50% wealth ratio" />
+              <figcaption>MacDonald (2020), Figure 1 — RCP 8.5 climate curves (top) &amp; GDP / wealth concentration (bottom).</figcaption>
+            </figure>
+
+            <div class="editorial-points">
+              <div class="point-item">
+                <h3>An “Ageographical Global View” (p. 2013)</h3>
+                <p>Emissions still track near <strong>RCP 8.5</strong>: 3.2–5.4°C warming and 90–200+ cm sea-level rise by 2100, alongside deadly heatwaves and 20–40% declines in major crops.</p>
+              </div>
+              <div class="point-item">
+                <h3>Shrinking Pie &amp; Capital Hoarding (p. 2015)</h3>
+                <p>Global GDP could drop <strong>23%</strong> under RCP 8.5 (Burke et al., 2015), while the <strong>top 1%</strong> already hold twice the wealth of the bottom 50%—projected up to <strong>8×</strong> by 2100.</p>
+              </div>
+              <div class="point-item">
+                <h3>Hollowed Public Coffers (p. 2016)</h3>
+                <p>Public wealth has fallen relative to private wealth since the 1970s (turning slightly negative in the U.S. &amp; U.K.):</p>
+                <blockquote class="inline-quote">
+                  “Can we count on wealthy individuals and the private sector to fill this gap and allocate capital in a manner that reflects the greater global good rather than self-interest?”
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: MACDONALD PART 2 -->
+      <section class="slide" data-section="MacDonald (2020)" data-title="The Fateful Ellipse & Colonial Debt">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <span class="section-tag">MacDonald (2020) · pp. 2016–2018, 2024–2025</span>
+            <h2>The Fateful Ellipse &amp; Geography’s Colonial Debt</h2>
+          </div>
+
+          <div class="ellipse-layout">
+            <figure class="editorial-figure ellipse-fig">
+              <img src="assets/macdonald_fateful_ellipse.png" alt="MacDonald 2020 Figure 2: ND-GAIN vulnerability map showing The Fateful Ellipse" />
+              <figcaption>MacDonald (2020), Figure 2 — ND-GAIN climate vulnerability &amp; “The Fateful Ellipse.”</figcaption>
+            </figure>
+
+            <div class="three-stat-row">
+              <div class="stat-col">
+                <span class="stat-label">Double Irony (p. 2018)</span>
+                <p>Lowest per-capita CO₂ (&lt;1–2 t vs. U.S. 15.74 t), yet faces 50–60°C heat, storm surges, &amp; ≥50% GDP losses.</p>
+              </div>
+              <div class="stat-col">
+                <span class="stat-label">Colonial Extraction (p. 2018)</span>
+                <p>Resource &amp; slave-trade wealth funded the Industrial Revolution (Fanon, 1963), yet Ellipse nations bear the climate bill.</p>
+              </div>
+              <div class="stat-col">
+                <span class="stat-label">Disciplinary Mandate (pp. 2024–25)</span>
+                <p>Modern geography grew with empire (Driver, 1992; Clayton, 2020). <em>“We as geographers have a debt to repay.”</em> → <strong>“Geography is what must be done.”</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: MACDONALD PART 3 (CONFLICTS & CRITIQUES) -->
+      <section class="slide" data-section="MacDonald (2020)" data-title="Conflicts & Critical Tensions">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <span class="section-tag">MacDonald (2020) · pp. 2019–2025</span>
+            <h2>Five Mitigation Paths—and Three Tensions in the Text</h2>
+          </div>
+
+          <div class="mitigation-strip">
+            <span>Geoengineering</span>
+            <span>Tech Substitution</span>
+            <span>Consumer Behavior</span>
+            <span>Carbon Pricing</span>
+            <span>Societal Restructuring</span>
+          </div>
+
+          <div class="critique-grid">
+            <article class="critique-item">
+              <span class="critique-num">01</span>
+              <h3>“Ageographical” vs. One Giant Oval</h3>
+              <p>Starting with global aggregate models and drawing one Fateful Ellipse risks flattening sub-national vulnerability (e.g., New Orleans’s French Quarter at 91 cm, p. 2014) and flirting with the <em>tropicality</em> he warns against (p. 2017).</p>
+            </article>
+            <article class="critique-item">
+              <span class="critique-num">02</span>
+              <h3>From Top-1% Capital to Personal Sacrifice</h3>
+              <p>After calling to <em>“transcend the capitalist–socialist–Marxist discourse”</em> (p. 2023) and calling Klein’s Green New Deal <em>“tangential”</em> (p. 2022), he pivots from structural inequality to individual restraint—flying, meat, and cars (p. 2024).</p>
+            </article>
+            <article class="critique-item">
+              <span class="critique-num">03</span>
+              <h3>The Bridge Back to Kwan (2016)</h3>
+              <p>MacDonald’s call that <em>“geography is what must be done”</em> relies heavily on global GCMs, ND-GAIN indices, and Burke et al.’s regressions—the exact model-mediated knowledge Kwan asks us to interrogate.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Q1 (NO SPOILERS) -->
+      <section class="slide slide-question" data-section="Discussion Q1" data-title="Question 1: Ten Years After Kwan">
+        <div class="slide-inner question-center">
+          <span class="q-badge">Discussion Question 01</span>
+          <h2 class="question-prompt">
+            Kwan wrote <em>Algorithmic Geographies</em> in 2016. A decade later—with massive compute, automated pipelines, and AI—have the problems she raised been solved, and are her reflexivity proposals actively practiced today?
+          </h2>
+          <p class="question-sub">
+            In your own research, which issues (data cleaning, parameter sensitivity, algorithmic dynamics, missing social attributes) still persist—or have simply moved into a deeper black box?
+          </p>
+          <div class="anchor-pills">
+            <span>Data cleaning</span>
+            <span>Parameter sensitivity</span>
+            <span>Algorithmic dynamics</span>
+            <span>Missing gender / race / class</span>
+            <span>6 Reflexive Steps (p. 281)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: RESPONSE #1 — STAC_JEV vs GENERATIVE LLM -->
+      <section class="slide" data-section="Discussion Q1" data-title="Case 1: STAC_JEV vs. Generative LLMs">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <span class="section-tag">My Perspective · Earth Observation &amp; AI</span>
+            <h2>Speed Is Easier Than Epistemic Certainty</h2>
+            <p class="slide-lead">
+              Example: <a href="https://github.com/jz0204/STAC_JEV" target="_blank" rel="noopener" class="mono-link">github.com/jz0204/STAC_JEV</a> — accelerating Earth Observation (the monitoring backbone for MacDonald’s climate crises).
+            </p>
+          </div>
+
+          <div class="jev-banner">
+            <div class="jev-label">What JEV Does in STAC_JEV</div>
+            <div class="jev-desc">
+              Using JEV / decision-model scoring over STAC catalogs to accelerate Earth Observation querying &amp; batch preprocessing—turning slow manual scene triage into automated, high-throughput pipelines.
+            </div>
+          </div>
+
+          <div class="compare-table-wrap">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>JEV / Decision Model (<code>STAC_JEV</code>)</th>
+                  <th>Generative LLM (e.g., ChatGPT)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Primary job</strong></td>
+                  <td>Targeted spatial/observation decisioning—rapidly filtering &amp; prioritizing EO data</td>
+                  <td>Probabilistic language generation—synthesizing narratives &amp; explanations</td>
+                </tr>
+                <tr>
+                  <td><strong>What Kwan problem it solves</strong></td>
+                  <td>Batch cleaning, catalog triage, and compute bottlenecks at planetary scale</td>
+                  <td>Lowering coding/documentation friction; translating technical outputs for humans</td>
+                </tr>
+                <tr>
+                  <td><strong>New Kwan uncertainty</strong></td>
+                  <td>Decision thresholds &amp; model bias propagate silently across millions of scenes</td>
+                  <td>Can GenAI genuinely <em>explain</em> model uncertainty—or does it stack a second, non-deterministic black box on top?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Q2 (NO SPOILERS) -->
+      <section class="slide slide-question" data-section="Discussion Q2" data-title="Question 2: Digital Environments">
+        <div class="slide-inner question-center">
+          <span class="q-badge">Discussion Question 02</span>
+          <h2 class="question-prompt">
+            As digital environments—from virtual worlds to interactive spatial simulations—become effortless to build, how does that change what constitutes geographic knowledge?
+          </h2>
+          <p class="question-sub">
+            When we translate a physical place into a digital environment, what does the simulation capture well, and what real-world geography inevitably gets left out?
+          </p>
+          <div class="anchor-pills">
+            <span>New digital spaces</span>
+            <span>Geographic knowledge</span>
+            <span>Representation vs. lived place</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: RESPONSE #2 — LIVE CAMPUS SIMULATORS + TEMPORAL INCONSISTENCY -->
+      <section class="slide" data-section="Discussion Q2" data-title="Demo: 1-Day Campus Simulators">
+        <div class="slide-inner">
+          <div class="slide-head head-with-controls">
+            <div>
+              <span class="section-tag">My Example · Digital Environments Built in 24 Hours</span>
+              <h2>Campuses Digitized Overnight—and What Breaks</h2>
+            </div>
+            <div class="demo-tabs" role="tablist" aria-label="Simulator view switcher">
+              <button class="ctrl-btn is-selected" data-demo="split">Side-by-Side</button>
+              <button class="ctrl-btn" data-demo="tamu">TAMU (1-Day Build)</button>
+              <button class="ctrl-btn" data-demo="stanford">Stanford World</button>
+            </div>
+          </div>
+
+          <div class="demo-grid" id="demoGrid" data-view="split">
+            <div class="demo-frame-card" id="tamuCard">
+              <div class="demo-frame-bar">
+                <span><strong>Texas A&amp;M Simulator</strong> · built in 1 day with AI</span>
+                <a href="https://am-simulator.vercel.app/" target="_blank" rel="noopener">Open ↗</a>
+              </div>
+              <iframe src="https://am-simulator.vercel.app/" title="TAMU Campus Simulator" loading="lazy"></iframe>
+            </div>
+
+            <div class="demo-frame-card" id="stanfordCard">
+              <div class="demo-frame-bar">
+                <span><strong>Stanford World</strong> · student-built campuses globally</span>
+                <a href="https://stanfordsimulator.com/world" target="_blank" rel="noopener">Open ↗</a>
+              </div>
+              <iframe src="https://stanfordsimulator.com/world" title="Stanford Campus World Simulator" loading="lazy"></iframe>
+            </div>
+          </div>
+
+          <div class="demo-reflections">
+            <div class="refl-box">
+              <strong>1. Temporal Inconsistency (Kwan pp. 276–278):</strong>
+              <span>AI stitches mixed-date OSM footprints, stale imagery, &amp; LLM priors without timestamps—producing an <em>anachronistic collage</em> of buildings that changed or closed.</span>
+            </div>
+            <div class="refl-box">
+              <strong>2. Social &amp; Material Omissions (Kwan &amp; MacDonald):</strong>
+              <span>Captures sidewalks &amp; scooter bottlenecks, omits rent, disability barriers, &amp; invisible labor—while running on real cloud energy &amp; capital.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Q3 (NO SPOILERS) -->
+      <section class="slide slide-question" data-section="Discussion Q3" data-title="Question 3: Human Geographers & AI">
+        <div class="slide-inner question-center">
+          <span class="q-badge">Discussion Question 03</span>
+          <h2 class="question-prompt">
+            In the age of AI—when models clean massive datasets, accelerate Earth Observation, synthesize literature, and build a spatial simulator in a single day—are human geographers still irreplaceable?
+          </h2>
+          <p class="question-sub">
+            If yes, what specifically remains irreducibly human in how we produce geographic knowledge?
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: RESPONSE #3 — CLICK-BY-CLICK CHATGPT DEFENSIVE HEDGING MEME -->
+      <section class="slide" data-section="Discussion Q3" data-title="Why Judgment Beats Defensive Hedging">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <span class="section-tag">My Perspective · The Limits of Algorithmic Caution</span>
+            <h2>When AI Sounds Rigorous—Without Knowing What Matters</h2>
+          </div>
+
+          <div class="chat-meme-layout">
+            <!-- Left: Click-by-click ChatGPT escalating stream -->
+            <div class="chat-window" id="chatMemeBox">
+              <div class="chat-topbar">
+                <span class="chat-model-name">ChatGPT</span>
+                <span class="chat-step-hint" id="chatStepHint">Click / Space to reveal (0 / 4)</span>
+              </div>
+
+              <div class="chat-messages">
+                <div class="msg-user">
+                  <span class="msg-role">You</span>
+                  <p>“The weather is so nice today—thinking of going for a walk.”</p>
+                </div>
+
+                <div class="msg-assistant">
+                  <span class="msg-role">ChatGPT</span>
+                  <div class="msg-stream">
+                    <p class="fragment" data-frag="1">Indeed.</p>
+                    <p class="fragment" data-frag="2">However, clear skies today do not guarantee favorable weather tomorrow, nor do they constitute sufficient evidence that broader climatic conditions are improving.</p>
+                    <p class="fragment" data-frag="3">Furthermore, an isolated observation of pleasant afternoon sunlight cannot be equated with a sustained atmospheric trend, and should not be interpreted as definitive proof of seasonal stability.</p>
+                    <p class="fragment" data-frag="4">Ultimately, it is not simply a matter of clear weather, but rather a complex interplay of localized meteorological variability—meaning additional longitudinal data would be required before drawing firm conclusions.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Hedge Word Cloud + Synthesis (appears on step 5) -->
+            <div class="meme-side">
+              <div class="hedge-cloud fragment" data-frag="5" aria-label="Common LLM defensive phrases">
+                <span class="hw hw-xl">not simply… but rather</span>
+                <span class="hw hw-md">does not guarantee</span>
+                <span class="hw hw-lg">nor does it imply</span>
+                <span class="hw hw-sm">cannot be equated with</span>
+                <span class="hw hw-lg">insufficient evidence</span>
+                <span class="hw hw-md">definitive proof</span>
+                <span class="hw hw-sm">should not be interpreted as</span>
+                <span class="hw hw-md">not necessarily</span>
+                <span class="hw hw-sm">further data required</span>
+                <span class="hw hw-md">complex interplay</span>
+              </div>
+
+              <div class="meme-takeaway fragment" data-frag="5">
+                <h3>What Humans Have That LLMs Lack</h3>
+                <ul>
+                  <li><strong>Situated scale judgment (Kwan, Step 2):</strong> Knowing when uncertainty matters (climate projections) vs. when it doesn’t (an afternoon walk).</li>
+                  <li><strong>Accountable commitment (MacDonald, p. 2025):</strong> RLHF rewards endless hedging; geography requires taking a grounded stand on <em>“what must be done.”</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: BACKUP Q4 + CLOSING SYNTHESIS -->
+      <section class="slide" data-section="Closing & Backup Q4" data-title="Closing & Backup Question 4">
+        <div class="slide-inner closing-layout">
+          <div class="closing-head">
+            <span class="section-tag">Final Synthesis · GEOG 610</span>
+            <h2>What Is the Future of Geography?</h2>
+          </div>
+
+          <div class="closing-split">
+            <div class="backup-box">
+              <span class="q-badge q-badge-subtle">Backup Q4 · Double Privatization</span>
+              <h3>Capital Meets Code</h3>
+              <p class="backup-q">
+                AI, Earth Observation, and digital twins are not weightless—they run on private capital, cloud GPUs, energy, and water. When both <strong>adaptation capital</strong> (MacDonald, p. 2016) and <strong>spatial AI infrastructure</strong> (Kwan) sit in private corporate hands, what real leverage do public geographers have to do <em>“what must be done”</em>?
+              </p>
+            </div>
+
+            <div class="final-box">
+              <span class="q-badge">For Your Own Research</span>
+              <h3>Check Your Next Blind Spot</h3>
+              <p class="final-q">
+                Looking at your own thesis—or a new space you think geography must study over the next decade—where do you need <strong>AI &amp; speed</strong>, and where do you need <strong>Kwan’s reflexivity</strong> or <strong>MacDonald’s justice lens</strong>?
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom presenter bar -->
+    <footer class="deck-footer">
+      <div class="footer-left" id="footerTitle">Cover</div>
+      <div class="footer-controls">
+        <button class="nav-arrow" id="prevBtn" aria-label="Previous slide">← Prev</button>
+        <button class="nav-arrow" id="nextBtn" aria-label="Next slide">Next →</button>
+      </div>
+    </footer>
+
+    <!-- Slide Overview Grid Modal -->
+    <div class="overview-modal" id="overviewModal" hidden aria-modal="true" role="dialog" aria-label="Slide Overview">
+      <div class="overview-header">
+        <h2>Slide Overview</h2>
+        <button class="chrome-btn" id="closeGridBtn">Close (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
