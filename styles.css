@@ -706,6 +706,189 @@ h1, h2, h3 {
   color: var(--ink-secondary);
 }
 
+/* Q1 Reflexivity 6-step grid */
+.reflexivity-box {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--rule-hairline);
+  padding-top: 1rem;
+}
+
+.reflexivity-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-cobalt);
+  margin-bottom: 0.75rem;
+}
+
+.reflexivity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem 1.2rem;
+}
+
+.reflex-item {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-hairline);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.reflex-item strong {
+  display: block;
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  margin-bottom: 0.15rem;
+}
+
+/* Slide 8: JEV Live Embedded Site + QR + Kwan Pros/Cons */
+.jev-live-grid {
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.jev-embed-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-hairline);
+  display: flex;
+  flex-direction: column;
+}
+
+.jev-embed-card iframe {
+  width: 100%;
+  height: clamp(320px, 53vh, 700px);
+  border: 0;
+  background: #FFFFFF;
+}
+
+.jev-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.jev-qr-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-hairline);
+  padding: 0.7rem 0.9rem;
+}
+
+.jev-qr-img {
+  width: 5.2rem;
+  height: 5.2rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  border: 1px solid var(--rule-hairline);
+  background: #FFFFFF;
+  padding: 0.2rem;
+}
+
+.jev-qr-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.jev-qr-meta strong {
+  color: var(--ink-primary);
+}
+
+.jev-speed-box {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-hairline);
+  border-left: 3px solid var(--accent-cobalt);
+  padding: 0.75rem 0.95rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.jev-speed-box strong {
+  display: block;
+  color: var(--ink-primary);
+  margin-bottom: 0.2rem;
+}
+
+.jev-kwan-box {
+  border-left: 2px solid var(--rule-hairline);
+  padding: 0.25rem 0 0.25rem 0.9rem;
+  font-size: 0.86rem;
+  line-height: 1.44;
+  color: var(--ink-secondary);
+}
+
+.jev-kwan-box strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.jev-kwan-solves strong {
+  color: var(--accent-emerald);
+}
+
+.jev-kwan-adds strong {
+  color: var(--accent-vermilion);
+}
+
+/* Slide 10: Static Campus Simulator Screenshots */
+.screenshot-frame {
+  width: 100%;
+  max-height: 41vh;
+  background: #141923;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.screenshot-frame img {
+  width: 100%;
+  max-height: 41vh;
+  object-fit: contain;
+  display: block;
+}
+
+/* Slide 11: Promo Video Stage */
+.video-stage {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-hairline);
+  padding: 0.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+.promo-video {
+  width: 100%;
+  max-height: 58vh;
+  background: #121821;
+  display: block;
+}
+
+/* Streaming cursor for ChatGPT Slide 13 */
+.stream-cursor {
+  display: inline-block;
+  width: 0.48em;
+  height: 1.05em;
+  background: var(--accent-cobalt);
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  animation: blinkCursor 0.85s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
 /* Slide 9: STAC_JEV vs GenAI */
 .mono-link {
   font-family: var(--font-mono);
@@ -1124,6 +1307,8 @@ h1, h2, h3 {
   .figure-text-layout,
   .three-stat-row,
   .critique-grid,
+  .reflexivity-grid,
+  .jev-live-grid,
   .demo-grid,
   .demo-reflections,
   .chat-meme-layout,

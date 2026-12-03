@@ -27,15 +27,77 @@
     return Array.from(slideEl.querySelectorAll('.fragment'));
   }
 
+  let streamRafId = null;
+
+  function stopStreaming() {
+    if (streamRafId) {
+      cancelAnimationFrame(streamRafId);
+      streamRafId = null;
+    }
+    document.querySelectorAll('.stream-cursor').forEach((c) => c.remove());
+  }
+
+  function finishAllStreaming(slideEl) {
+    stopStreaming();
+    slideEl.querySelectorAll('.stream-line').forEach((el) => {
+      if (el.dataset.fullText && el.classList.contains('is-visible')) {
+        el.textContent = el.dataset.fullText;
+      }
+    });
+  }
+
+  function startStreamLine(el) {
+    const fullText = el.dataset.fullText;
+    if (!fullText) return;
+    stopStreaming();
+    el.textContent = '';
+    const textNode = document.createTextNode('');
+    const cursor = document.createElement('span');
+    cursor.className = 'stream-cursor';
+    el.appendChild(textNode);
+    el.appendChild(cursor);
+
+    let idx = 0;
+    const stepSize = fullText.length > 100 ? 2 : 1;
+    let lastTime = performance.now();
+    const intervalMs = 18;
+
+    function tick(now) {
+      if (!el.classList.contains('is-visible')) {
+        stopStreaming();
+        return;
+      }
+      if (now - lastTime >= intervalMs) {
+        idx = Math.min(fullText.length, idx + stepSize);
+        textNode.nodeValue = fullText.slice(0, idx);
+        lastTime = now;
+      }
+      if (idx < fullText.length) {
+        streamRafId = requestAnimationFrame(tick);
+      } else {
+        cursor.remove();
+        streamRafId = null;
+      }
+    }
+
+    streamRafId = requestAnimationFrame(tick);
+  }
+
   function updateChatHint(slideEl) {
     const hint = slideEl.querySelector('#chatStepHint');
     if (!hint) return;
     const frags = getFragments(slideEl);
     const shown = frags.filter((f) => f.classList.contains('is-visible')).length;
-    hint.textContent = `Click / Space to reveal (${shown} / ${frags.length})`;
+    hint.textContent = `Click / Space to stream (${shown} / ${frags.length})`;
   }
 
   function renderSlide(index, revealAllFragments = false) {
+    stopStreaming();
+    // Pause any playing promo video when navigating away
+    document.querySelectorAll('video').forEach((v) => {
+      if (!slides[index]?.contains(v)) v.pause();
+    });
+
     currentIndex = Math.max(0, Math.min(slides.length - 1, index));
     slides.forEach((s, i) => {
       s.classList.toggle('is-active', i === currentIndex);
@@ -44,7 +106,12 @@
     const activeSlide = slides[currentIndex];
     const frags = getFragments(activeSlide);
     if (revealAllFragments) {
-      frags.forEach((f) => f.classList.add('is-visible'));
+      frags.forEach((f) => {
+        f.classList.add('is-visible');
+        if (f.classList.contains('stream-line') && f.dataset.fullText) {
+          f.textContent = f.dataset.fullText;
+        }
+      });
     }
     updateChatHint(activeSlide);
 
@@ -63,13 +130,21 @@
 
   function nextStep() {
     const activeSlide = slides[currentIndex];
+    // If currently streaming, complete current line instantaneously on next click/Space
+    if (streamRafId) {
+      finishAllStreaming(activeSlide);
+      return;
+    }
     const hiddenFrags = getFragments(activeSlide).filter((f) => !f.classList.contains('is-visible'));
     if (hiddenFrags.length > 0) {
-      // Reveal next fragment index group
       const nextOrder = hiddenFrags[0].dataset.frag;
-      hiddenFrags
-        .filter((f) => f.dataset.frag === nextOrder)
-        .forEach((f) => f.classList.add('is-visible'));
+      const group = hiddenFrags.filter((f) => f.dataset.frag === nextOrder);
+      group.forEach((f) => {
+        f.classList.add('is-visible');
+        if (f.classList.contains('stream-line')) {
+          startStreamLine(f);
+        }
+      });
       updateChatHint(activeSlide);
       return;
     }
@@ -80,12 +155,18 @@
 
   function prevStep() {
     const activeSlide = slides[currentIndex];
+    stopStreaming();
     const visibleFrags = getFragments(activeSlide).filter((f) => f.classList.contains('is-visible'));
     if (visibleFrags.length > 0) {
       const lastOrder = visibleFrags[visibleFrags.length - 1].dataset.frag;
       visibleFrags
         .filter((f) => f.dataset.frag === lastOrder)
-        .forEach((f) => f.classList.remove('is-visible'));
+        .forEach((f) => {
+          f.classList.remove('is-visible');
+          if (f.classList.contains('stream-line')) {
+            f.textContent = '';
+          }
+        });
       updateChatHint(activeSlide);
       return;
     }

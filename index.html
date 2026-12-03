@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="deck-shell" id="deckShell">
@@ -367,166 +367,187 @@
         </div>
       </section>
 
-      <!-- SLIDE 7: Q1 (NO SPOILERS) -->
+      <!-- SLIDE 7: Q1 (WITH KWAN'S 6 REFLEXIVITY STEPS) -->
       <section class="slide slide-question" data-section="Discussion Q1" data-title="Question 1: Ten Years After Kwan">
-        <div class="slide-inner question-center">
+        <div class="slide-inner">
           <span class="q-badge">Discussion Question 01</span>
           <h2 class="question-prompt">
-            Kwan wrote <em>Algorithmic Geographies</em> in 2016. A decade later—with massive compute, automated pipelines, and AI—have the problems she raised been solved, and are her reflexivity proposals actively practiced today?
+            Kwan wrote <em>Algorithmic Geographies</em> in 2016. A decade later—with massive compute, automated pipelines, and AI—have these problems been solved, and are her reflexivity proposals actively practiced today?
           </h2>
           <p class="question-sub">
-            In your own research, which issues (data cleaning, parameter sensitivity, algorithmic dynamics, missing social attributes) still persist—or have simply moved into a deeper black box?
+            In your own research, what still persists—or has simply moved into a deeper black box?
           </p>
-          <div class="anchor-pills">
-            <span>Data cleaning</span>
-            <span>Parameter sensitivity</span>
-            <span>Algorithmic dynamics</span>
-            <span>Missing gender / race / class</span>
-            <span>6 Reflexive Steps (p. 281)</span>
-          </div>
-        </div>
-      </section>
 
-      <!-- SLIDE 9: RESPONSE #1 — STAC_JEV vs GENERATIVE LLM -->
-      <section class="slide" data-section="Discussion Q1" data-title="Case 1: STAC_JEV vs. Generative LLMs">
-        <div class="slide-inner">
-          <div class="slide-head">
-            <span class="section-tag">My Perspective · Earth Observation &amp; AI</span>
-            <h2>Speed Is Easier Than Epistemic Certainty</h2>
-            <p class="slide-lead">
-              Example: <a href="https://github.com/jz0204/STAC_JEV" target="_blank" rel="noopener" class="mono-link">github.com/jz0204/STAC_JEV</a> — accelerating Earth Observation (the monitoring backbone for MacDonald’s climate crises).
-            </p>
-          </div>
-
-          <div class="jev-banner">
-            <div class="jev-label">What JEV Does in STAC_JEV</div>
-            <div class="jev-desc">
-              Using JEV / decision-model scoring over STAC catalogs to accelerate Earth Observation querying &amp; batch preprocessing—turning slow manual scene triage into automated, high-throughput pipelines.
+          <div class="reflexivity-box">
+            <span class="reflexivity-label">Kwan’s 6 Steps for Critical Reflexivity (p. 281)</span>
+            <div class="reflexivity-grid">
+              <div class="reflex-item"><strong>1. Compare algorithms</strong>Evaluate how different algorithms change results, omissions, &amp; exclusions.</div>
+              <div class="reflex-item"><strong>2. Match error to scale</strong>Assess whether algorithmic uncertainty is acceptable for the study’s geographic scale.</div>
+              <div class="reflex-item"><strong>3. Validate on subsets</strong>Check algorithms against smaller subsets enriched with ground-truth data.</div>
+              <div class="reflex-item"><strong>4. Pair with small data</strong>Complement big data with surveys or interviews directly from participants.</div>
+              <div class="reflex-item"><strong>5. Test social difference</strong>Verify whether models capture gender, race, &amp; class rather than just urban form.</div>
+              <div class="reflex-item"><strong>6. Audit stability</strong>Check whether platform algorithms change over time and break replicability.</div>
             </div>
           </div>
-
-          <div class="compare-table-wrap">
-            <table class="editorial-table">
-              <thead>
-                <tr>
-                  <th>Dimension</th>
-                  <th>JEV / Decision Model (<code>STAC_JEV</code>)</th>
-                  <th>Generative LLM (e.g., ChatGPT)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Primary job</strong></td>
-                  <td>Targeted spatial/observation decisioning—rapidly filtering &amp; prioritizing EO data</td>
-                  <td>Probabilistic language generation—synthesizing narratives &amp; explanations</td>
-                </tr>
-                <tr>
-                  <td><strong>What Kwan problem it solves</strong></td>
-                  <td>Batch cleaning, catalog triage, and compute bottlenecks at planetary scale</td>
-                  <td>Lowering coding/documentation friction; translating technical outputs for humans</td>
-                </tr>
-                <tr>
-                  <td><strong>New Kwan uncertainty</strong></td>
-                  <td>Decision thresholds &amp; model bias propagate silently across millions of scenes</td>
-                  <td>Can GenAI genuinely <em>explain</em> model uncertainty—or does it stack a second, non-deterministic black box on top?</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </div>
       </section>
 
-      <!-- SLIDE 10: Q2 (NO SPOILERS) -->
-      <section class="slide slide-question" data-section="Discussion Q2" data-title="Question 2: Digital Environments">
-        <div class="slide-inner question-center">
-          <span class="q-badge">Discussion Question 02</span>
-          <h2 class="question-prompt">
-            As digital environments—from virtual worlds to interactive spatial simulations—become effortless to build, how does that change what constitutes geographic knowledge?
-          </h2>
-          <p class="question-sub">
-            When we translate a physical place into a digital environment, what does the simulation capture well, and what real-world geography inevitably gets left out?
-          </p>
-          <div class="anchor-pills">
-            <span>New digital spaces</span>
-            <span>Geographic knowledge</span>
-            <span>Representation vs. lived place</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 11: RESPONSE #2 — LIVE CAMPUS SIMULATORS + TEMPORAL INCONSISTENCY -->
-      <section class="slide" data-section="Discussion Q2" data-title="Demo: 1-Day Campus Simulators">
+      <!-- SLIDE 8: RESPONSE #1 — LIVE JEV STAC EXPLORER + QR + KWAN PROS/CONS -->
+      <section class="slide" data-section="Discussion Q1" data-title="Live Demo: Jev STAC Explorer">
         <div class="slide-inner">
           <div class="slide-head head-with-controls">
             <div>
-              <span class="section-tag">My Example · Digital Environments Built in 24 Hours</span>
-              <h2>Campuses Digitized Overnight—and What Breaks</h2>
+              <span class="section-tag">My Project · Live Earth Observation Demo</span>
+              <h2>Jev STAC Explorer: Fast Natural-Language Queries</h2>
             </div>
-            <div class="demo-tabs" role="tablist" aria-label="Simulator view switcher">
-              <button class="ctrl-btn is-selected" data-demo="split">Side-by-Side</button>
-              <button class="ctrl-btn" data-demo="tamu">TAMU (1-Day Build)</button>
-              <button class="ctrl-btn" data-demo="stanford">Stanford World</button>
-            </div>
+            <a href="https://jz0204.github.io/jev-stac-explorer/" target="_blank" rel="noopener" class="chrome-btn">Open Full Site ↗</a>
           </div>
 
-          <div class="demo-grid" id="demoGrid" data-view="split">
-            <div class="demo-frame-card" id="tamuCard">
+          <div class="jev-live-grid">
+            <div class="jev-embed-card">
               <div class="demo-frame-bar">
-                <span><strong>Texas A&amp;M Simulator</strong> · built in 1 day with AI</span>
-                <a href="https://am-simulator.vercel.app/" target="_blank" rel="noopener">Open ↗</a>
+                <span><strong>Live App:</strong> <code>jz0204.github.io/jev-stac-explorer</code></span>
+                <a href="https://jz0204.github.io/jev-stac-explorer/" target="_blank" rel="noopener">Open ↗</a>
               </div>
-              <iframe src="https://am-simulator.vercel.app/" title="TAMU Campus Simulator" loading="lazy"></iframe>
+              <iframe src="https://jz0204.github.io/jev-stac-explorer/" title="Jev STAC Explorer Live Site" loading="lazy"></iframe>
             </div>
 
-            <div class="demo-frame-card" id="stanfordCard">
-              <div class="demo-frame-bar">
-                <span><strong>Stanford World</strong> · student-built campuses globally</span>
-                <a href="https://stanfordsimulator.com/world" target="_blank" rel="noopener">Open ↗</a>
+            <div class="jev-side-col">
+              <div class="jev-qr-row">
+                <img
+                  class="jev-qr-img"
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;data=https%3A%2F%2Fjz0204.github.io%2Fjev-stac-explorer%2F"
+                  alt="QR code to open Jev STAC Explorer"
+                />
+                <div class="jev-qr-meta">
+                  <strong>Try It Live on Your Phone</strong>
+                  <span>Scan to query satellite imagery across STAC catalogs.</span>
+                  <a href="https://jz0204.github.io/jev-stac-explorer/" target="_blank" rel="noopener" class="mono-link">jev-stac-explorer ↗</a>
+                </div>
               </div>
-              <iframe src="https://stanfordsimulator.com/world" title="Stanford Campus World Simulator" loading="lazy"></iframe>
+
+              <div class="jev-speed-box">
+                <strong>Why Decision Model (JEV) vs. LLM?</strong>
+                Turns natural language into STAC satellite queries immediately—instead of waiting for a generative LLM to “think” step by step.
+              </div>
+
+              <div class="jev-kwan-box jev-kwan-solves">
+                <strong>What Kwan Problems It Solves</strong>
+                Eliminates slow manual scene triage, batch-filters massive EO catalogs fast, and exposes explicit footprints &amp; provider provenance.
+              </div>
+
+              <div class="jev-kwan-box jev-kwan-adds">
+                <strong>What New Uncertainty It Adds</strong>
+                Fast query shortcuts (place geocoding, cloud thresholds, catalog routing) can silently hide missing scenes or scale-mismatch errors at high speed.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Q2 (NO SPOILERS — SIMULATING WORLDS TO OBSERVE/PREDICT REALITY) -->
+      <section class="slide slide-question" data-section="Discussion Q2" data-title="Question 2: Simulated Worlds">
+        <div class="slide-inner question-center">
+          <span class="q-badge">Discussion Question 02</span>
+          <h2 class="question-prompt">
+            Geographers are increasingly building models and simulated worlds to observe and predict real-world problems—and with AI, creating them has become faster and more accessible than ever.
+          </h2>
+          <p class="question-sub">
+            When we rely on simulated worlds to study reality, how does that reshape what counts as geographic knowledge—and what do these simulations capture well versus leave out?
+          </p>
+          <div class="anchor-pills">
+            <span>Models &amp; simulations</span>
+            <span>What counts as geographic knowledge</span>
+            <span>Captured vs. omitted</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: RESPONSE #2 — SCREENSHOTS OF TAMU & STANFORD WORLD + ANSWER -->
+      <section class="slide" data-section="Discussion Q2" data-title="Campus Simulators & Temporal Gaps">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <span class="section-tag">My Example · Simulated Campus Worlds</span>
+            <h2>Simulated Campuses—and Where They Break</h2>
+          </div>
+
+          <div class="demo-grid">
+            <div class="demo-frame-card">
+              <div class="demo-frame-bar">
+                <span><strong>Texas A&amp;M Simulator</strong> · <code>jz0204.github.io/am_simulator</code></span>
+              </div>
+              <div class="screenshot-frame">
+                <img src="assets/tamu_sim.png" alt="Screenshot of Texas A&amp;M campus simulator" />
+              </div>
+            </div>
+
+            <div class="demo-frame-card">
+              <div class="demo-frame-bar">
+                <span><strong>Stanford World (Centered on A&amp;M)</strong> · <code>stanfordsimulator.com/world</code></span>
+              </div>
+              <div class="screenshot-frame">
+                <img src="assets/stanford_world_tamu.png" alt="Screenshot of Stanford World simulator centered on Texas A&amp;M" />
+              </div>
             </div>
           </div>
 
           <div class="demo-reflections">
             <div class="refl-box">
               <strong>1. Temporal Inconsistency (Kwan pp. 276–278):</strong>
-              <span>AI stitches mixed-date OSM footprints, stale imagery, &amp; LLM priors without timestamps—producing an <em>anachronistic collage</em> of buildings that changed or closed.</span>
+              <span>AI stitches mixed-date OSM footprints, older imagery, &amp; model priors without timestamps—making demolished or changed places look current.</span>
             </div>
             <div class="refl-box">
               <strong>2. Social &amp; Material Omissions (Kwan &amp; MacDonald):</strong>
-              <span>Captures sidewalks &amp; scooter bottlenecks, omits rent, disability barriers, &amp; invisible labor—while running on real cloud energy &amp; capital.</span>
+              <span>Captures paths &amp; traffic bottlenecks well, omits rent, disability barriers, &amp; invisible labor—while running on real servers &amp; energy.</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 12: Q3 (NO SPOILERS) -->
+      <!-- SLIDE 11: PROMO VIDEO (AGGIELAND MOBILE) -->
+      <section class="slide" data-section="Discussion Q2" data-title="Promo Video: Aggieland Mobile">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <span class="section-tag">App Showcase · Aggieland Mobile</span>
+            <h2>From Simulation to Mobile Experience</h2>
+          </div>
+
+          <div class="video-stage">
+            <video class="promo-video" controls playsinline preload="metadata">
+              <source src="assets/Aggieland-Mobile.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video playback.
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Q3 (SIMPLER, DIRECT QUESTION) -->
       <section class="slide slide-question" data-section="Discussion Q3" data-title="Question 3: Human Geographers & AI">
         <div class="slide-inner question-center">
           <span class="q-badge">Discussion Question 03</span>
           <h2 class="question-prompt">
-            In the age of AI—when models clean massive datasets, accelerate Earth Observation, synthesize literature, and build a spatial simulator in a single day—are human geographers still irreplaceable?
+            As AI becomes capable of running an entire research pipeline end-to-end, are human geographers still irreplaceable?
           </h2>
           <p class="question-sub">
-            If yes, what specifically remains irreducibly human in how we produce geographic knowledge?
+            What kinds of geographic knowledge or understanding do you think AI simply cannot learn or grasp?
           </p>
         </div>
       </section>
 
-      <!-- SLIDE 13: RESPONSE #3 — CLICK-BY-CLICK CHATGPT DEFENSIVE HEDGING MEME -->
+      <!-- SLIDE 13: RESPONSE #3 — STREAMING CHATGPT DEFENSIVE HEDGING MEME -->
       <section class="slide" data-section="Discussion Q3" data-title="Why Judgment Beats Defensive Hedging">
         <div class="slide-inner">
           <div class="slide-head">
-            <span class="section-tag">My Perspective · The Limits of Algorithmic Caution</span>
+            <span class="section-tag">My Perspective · Streaming Demo</span>
             <h2>When AI Sounds Rigorous—Without Knowing What Matters</h2>
           </div>
 
           <div class="chat-meme-layout">
-            <!-- Left: Click-by-click ChatGPT escalating stream -->
+            <!-- Left: Streaming ChatGPT escalating defensive response -->
             <div class="chat-window" id="chatMemeBox">
               <div class="chat-topbar">
                 <span class="chat-model-name">ChatGPT</span>
-                <span class="chat-step-hint" id="chatStepHint">Click / Space to reveal (0 / 4)</span>
+                <span class="chat-step-hint" id="chatStepHint">Click / Space to stream (0 / 5)</span>
               </div>
 
               <div class="chat-messages">
@@ -538,10 +559,10 @@
                 <div class="msg-assistant">
                   <span class="msg-role">ChatGPT</span>
                   <div class="msg-stream">
-                    <p class="fragment" data-frag="1">Indeed.</p>
-                    <p class="fragment" data-frag="2">However, clear skies today do not guarantee favorable weather tomorrow, nor do they constitute sufficient evidence that broader climatic conditions are improving.</p>
-                    <p class="fragment" data-frag="3">Furthermore, an isolated observation of pleasant afternoon sunlight cannot be equated with a sustained atmospheric trend, and should not be interpreted as definitive proof of seasonal stability.</p>
-                    <p class="fragment" data-frag="4">Ultimately, it is not simply a matter of clear weather, but rather a complex interplay of localized meteorological variability—meaning additional longitudinal data would be required before drawing firm conclusions.</p>
+                    <p class="fragment stream-line" data-frag="1" data-full-text="Indeed."></p>
+                    <p class="fragment stream-line" data-frag="2" data-full-text="However, clear skies today do not guarantee favorable weather tomorrow, nor do they constitute sufficient evidence that broader climatic conditions are improving."></p>
+                    <p class="fragment stream-line" data-frag="3" data-full-text="Furthermore, an isolated observation of pleasant afternoon sunlight cannot be equated with a sustained atmospheric trend, and should not be interpreted as definitive proof of seasonal stability."></p>
+                    <p class="fragment stream-line" data-frag="4" data-full-text="Ultimately, it is not simply a matter of clear weather, but rather a complex interplay of localized meteorological variability—meaning additional longitudinal data would be required before drawing firm conclusions."></p>
                   </div>
                 </div>
               </div>
@@ -623,6 +644,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
