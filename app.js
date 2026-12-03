@@ -208,6 +208,8 @@
   let kwanSeqIdx = 0;
   let kwanAutoEnabled = true;
   let kwanAutoTimer = null;
+  let kwanRafId = null;
+  let kwanAnimStart = 0;
 
   const towerConfigs = {
     set1: {
@@ -218,7 +220,6 @@
         { x: 230, y: 222, name: 'Tower 1B' },
         { x: 372, y: 58, name: 'Tower 1C' },
       ],
-      snapPoints: '92,58 92,140 116,140 116,195 230,195 230,222 268,222 268,85 372,85 372,58',
       snapPathD: 'M 92 58 L 92 140 L 116 140 L 116 195 L 230 195 L 230 222 L 268 222 L 268 85 L 372 85 L 372 58',
     },
     set2: {
@@ -229,7 +230,6 @@
         { x: 205, y: 88, name: 'Tower 2B' },
         { x: 382, y: 188, name: 'Tower 2C' },
       ],
-      snapPoints: '76,188 76,140 192,140 192,88 268,88 268,195 382,195 382,188',
       snapPathD: 'M 76 188 L 76 140 L 192 140 L 192 88 L 268 88 L 268 195 L 382 195 L 382 188',
     },
   };
@@ -247,6 +247,44 @@
     }
   }
 
+  function stopKwanRaf() {
+    if (kwanRafId) {
+      cancelAnimationFrame(kwanRafId);
+      kwanRafId = null;
+    }
+  }
+
+  function startKwanRaf(mode) {
+    stopKwanRaf();
+    const inferredPath = document.getElementById('kwanInferredPath');
+    const inferredDot = document.getElementById('kwanInferredDot');
+    const actualDot = document.getElementById('kwanActualDot');
+    if (!inferredPath || !inferredDot) return;
+
+    const totalLen = inferredPath.getTotalLength();
+    const duration = mode === 'pingpong' ? 1100 : 2100;
+    kwanAnimStart = performance.now();
+
+    function tick(now) {
+      const elapsed = now - kwanAnimStart;
+      const t = (elapsed % duration) / duration;
+
+      const pt = inferredPath.getPointAtLength(t * totalLen);
+      inferredDot.setAttribute('cx', pt.x.toFixed(1));
+      inferredDot.setAttribute('cy', pt.y.toFixed(1));
+
+      if (actualDot) {
+        const ax = 58 + t * (396 - 58);
+        actualDot.setAttribute('cx', ax.toFixed(1));
+        actualDot.setAttribute('cy', '140');
+      }
+
+      kwanRafId = requestAnimationFrame(tick);
+    }
+
+    kwanRafId = requestAnimationFrame(tick);
+  }
+
   function renderKwanDiagram() {
     if (!kwanLayer) return;
     syncKwanButtons();
@@ -255,11 +293,11 @@
     const [t1, t2, t3] = cfg.towers;
     let svgHtml = '';
 
-    // Draw towers with subtle pulsing radar ring
+    // Draw towers with pulsing radar ring
     cfg.towers.forEach((t, idx) => {
       svgHtml += `
-        <circle cx="${t.x}" cy="${t.y}" r="10" fill="none" stroke="${cfg.color}" stroke-width="1.5"
-          class="kwan-tower-pulse" style="animation-delay: ${idx * 0.4}s" />
+        <circle cx="${t.x}" cy="${t.y}" r="8" fill="none" stroke="${cfg.color}" stroke-width="1.6"
+          class="kwan-tower-pulse" style="animation-delay: ${idx * 0.35}s" />
         <circle cx="${t.x}" cy="${t.y}" r="6" fill="${cfg.color}" />
         <text x="${t.x}" y="${t.y - 12}" text-anchor="middle" font-size="9.5" fill="${cfg.color}" font-family="JetBrains Mono, monospace">${t.name}</text>
       `;
@@ -268,14 +306,10 @@
     if (kwanState.mode === 'direct') {
       const d = `M ${t1.x} ${t1.y} L ${t2.x} ${t2.y} L ${t3.x} ${t3.y}`;
       svgHtml += `
-        <path d="${d}" fill="none" stroke="${cfg.color}" stroke-width="2.6"
+        <path id="kwanInferredPath" d="${d}" fill="none" stroke="${cfg.color}" stroke-width="2.6"
           class="kwan-path-draw" marker-end="url(#${markerId})" />
-        <circle r="4.5" fill="${cfg.color}">
-          <animateMotion dur="2.4s" repeatCount="indefinite" path="${d}" />
-        </circle>
-        <circle r="4.5" fill="#121821">
-          <animateMotion dur="2.4s" repeatCount="indefinite" path="M 58 140 L 396 140" />
-        </circle>
+        <circle id="kwanInferredDot" cx="${t1.x}" cy="${t1.y}" r="5.5" fill="${cfg.color}" stroke="#FAF9F6" stroke-width="1.5" />
+        <circle id="kwanActualDot" cx="58" cy="140" r="5" fill="#121821" stroke="#FAF9F6" stroke-width="1.5" />
       `;
       kwanReadout.innerHTML = `
         <span><strong>Config:</strong> ${cfg.label} · Direct Tower-to-Tower</span>
@@ -283,30 +317,23 @@
       `;
     } else if (kwanState.mode === 'snap') {
       svgHtml += `
-        <path d="${cfg.snapPathD}" fill="none" stroke="${cfg.color}" stroke-width="2.6"
+        <path id="kwanInferredPath" d="${cfg.snapPathD}" fill="none" stroke="${cfg.color}" stroke-width="2.6"
           stroke-dasharray="7 5" class="kwan-path-flow" marker-end="url(#${markerId})" />
-        <circle r="4.5" fill="${cfg.color}">
-          <animateMotion dur="2.8s" repeatCount="indefinite" path="${cfg.snapPathD}" />
-        </circle>
-        <circle r="4.5" fill="#121821">
-          <animateMotion dur="2.8s" repeatCount="indefinite" path="M 58 140 L 396 140" />
-        </circle>
+        <circle id="kwanInferredDot" cx="${t1.x}" cy="${t1.y}" r="5.5" fill="${cfg.color}" stroke="#FAF9F6" stroke-width="1.5" />
+        <circle id="kwanActualDot" cx="58" cy="140" r="5" fill="#121821" stroke="#FAF9F6" stroke-width="1.5" />
       `;
       kwanReadout.innerHTML = `
         <span><strong>Config:</strong> ${cfg.label} · Snapped to Street Grid</span>
         <span><strong>Effect:</strong> Still wrong path &amp; longer than true path (cf. ~20% error, Gong et al.)</span>
       `;
     } else {
-      // Ping-pong oscillation between t1 and t2 while user is stationary
       const bouncePath = `M ${t1.x} ${t1.y} L ${t2.x} ${t2.y} L ${t1.x} ${t1.y}`;
       svgHtml += `
         <circle cx="160" cy="140" r="5.5" fill="#1E4D7B" />
         <text x="160" y="160" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E4D7B" font-family="Inter, sans-serif">Stationary user</text>
-        <path d="${bouncePath}" fill="none" stroke="${cfg.color}" stroke-width="2.2"
+        <path id="kwanInferredPath" d="${bouncePath}" fill="none" stroke="${cfg.color}" stroke-width="2.2"
           stroke-dasharray="5 4" class="kwan-path-flow" />
-        <circle r="5" fill="${cfg.color}">
-          <animateMotion dur="1.4s" repeatCount="indefinite" path="${bouncePath}" />
-        </circle>
+        <circle id="kwanInferredDot" cx="${t1.x}" cy="${t1.y}" r="5.5" fill="${cfg.color}" stroke="#FAF9F6" stroke-width="1.5" />
       `;
       kwanReadout.innerHTML = `
         <span><strong>Config:</strong> ${cfg.label} · Overlapping Signal Ping-Pong</span>
@@ -315,6 +342,7 @@
     }
 
     kwanLayer.innerHTML = svgHtml;
+    startKwanRaf(kwanState.mode);
   }
 
   function syncKwanAutoLoop(isSlide4Active) {
@@ -322,13 +350,18 @@
       clearInterval(kwanAutoTimer);
       kwanAutoTimer = null;
     }
-    if (isSlide4Active && kwanAutoEnabled) {
+    if (!isSlide4Active) {
+      stopKwanRaf();
+      return;
+    }
+    renderKwanDiagram();
+    if (kwanAutoEnabled) {
       kwanAutoTimer = setInterval(() => {
         kwanSeqIdx = (kwanSeqIdx + 1) % kwanSequence.length;
         kwanState.tower = kwanSequence[kwanSeqIdx].tower;
         kwanState.mode = kwanSequence[kwanSeqIdx].mode;
         renderKwanDiagram();
-      }, 3400);
+      }, 2800);
     }
   }
 
@@ -363,6 +396,5 @@
     });
   });
 
-  renderKwanDiagram();
   renderSlide(currentIndex);
 })();
