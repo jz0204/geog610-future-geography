@@ -1194,45 +1194,106 @@ h1, h2, h3 {
   color: var(--ink-secondary);
 }
 
-/* Slide 14: Closing */
+/* Slide 14: Closing Decision Branch */
 .closing-layout {
   max-width: 62rem;
 }
 
-.closing-head {
-  margin-bottom: 2rem;
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.8rem;
 }
 
-.closing-head h2 {
-  font-size: 2.7rem;
+.choice-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--ink-primary);
+  border-radius: 3px;
+  padding: 0.8rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
-.closing-split {
+.choice-btn:hover {
+  background: var(--bg-surface);
+}
+
+.choice-btn-primary {
+  background: var(--ink-primary);
+  color: #FFFFFF;
+}
+
+.choice-btn-primary:hover {
+  background: var(--accent-cobalt);
+  border-color: var(--accent-cobalt);
+  color: #FFFFFF;
+}
+
+.stage-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.6rem;
+}
+
+.closing-sub {
+  max-width: 66ch;
+}
+
+.final-wrap-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 1.8rem;
+  align-items: stretch;
 }
 
-.backup-box, .final-box {
+.final-box, .promo-card {
   background: var(--bg-card);
   border: 1px solid var(--rule-hairline);
   padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .final-box {
   border-top: 3px solid var(--accent-cobalt);
 }
 
-.backup-box h3, .final-box h3 {
-  font-size: 1.38rem;
+.final-box h3, .promo-card h3 {
+  font-size: 1.48rem;
   margin-bottom: 0.65rem;
 }
 
-.backup-q, .final-q {
+.final-q {
   margin: 0;
-  font-size: 0.97rem;
+  font-size: 0.98rem;
   line-height: 1.55;
   color: var(--ink-secondary);
+}
+
+.thank-you-line {
+  margin-top: auto;
+  padding-top: 1.2rem;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.promo-card p {
+  margin: 0 0 1.1rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.promo-qr-row {
+  margin-top: auto;
 }
 
 /* Footer */
@@ -1320,7 +1381,8 @@ h1, h2, h3 {
   .demo-grid,
   .demo-reflections,
   .chat-meme-layout,
-  .closing-split {
+  .closing-split,
+  .final-wrap-grid {
     grid-template-columns: 1fr;
   }
   .reading-row {

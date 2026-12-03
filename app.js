@@ -477,5 +477,29 @@
     });
   });
 
+  // ==========================================================
+  // Slide 14: Closing Interactive Yes/No Branch
+  // ==========================================================
+  const closingPromptStage = document.getElementById('closingPromptStage');
+  const closingBackupStage = document.getElementById('closingBackupStage');
+  const closingFinalStage = document.getElementById('closingFinalStage');
+  const choiceYesBtn = document.getElementById('choiceYesBtn');
+  const choiceNoBtn = document.getElementById('choiceNoBtn');
+  const finishAfterBackupBtn = document.getElementById('finishAfterBackupBtn');
+
+  function setClosingStage(stageName) {
+    if (!closingPromptStage || !closingBackupStage || !closingFinalStage) return;
+    closingPromptStage.hidden = stageName !== 'prompt';
+    closingBackupStage.hidden = stageName !== 'backup';
+    closingFinalStage.hidden = stageName !== 'final';
+  }
+
+  choiceYesBtn?.addEventListener('click', () => setClosingStage('backup'));
+  choiceNoBtn?.addEventListener('click', () => setClosingStage('final'));
+  finishAfterBackupBtn?.addEventListener('click', () => setClosingStage('final'));
+  document.querySelectorAll('[data-reset-closing]').forEach((btn) => {
+    btn.addEventListener('click', () => setClosingStage('prompt'));
+  });
+
   renderSlide(currentIndex);
 })();

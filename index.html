@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <div class="deck-shell" id="deckShell">
@@ -586,31 +586,71 @@
         </div>
       </section>
 
-      <!-- SLIDE 14: BACKUP Q4 + CLOSING SYNTHESIS -->
-      <section class="slide" data-section="Closing & Backup Q4" data-title="Closing & Backup Question 4">
+      <!-- SLIDE 14: INTERACTIVE TIME CHECK -> BACKUP Q4 OR FINAL & THANK YOU -->
+      <section class="slide" data-section="Closing" data-title="Closing & Backup Question">
         <div class="slide-inner closing-layout">
-          <div class="closing-head">
-            <span class="section-tag">Final Synthesis · GEOG 610</span>
-            <h2>What Is the Future of Geography?</h2>
-          </div>
 
-          <div class="closing-split">
-            <div class="backup-box">
-              <span class="q-badge q-badge-subtle">Backup Q4 · Double Privatization</span>
-              <h3>Capital Meets Code</h3>
-              <p class="backup-q">
-                AI, Earth Observation, and digital twins are not weightless—they run on private capital, cloud GPUs, energy, and water. When both <strong>adaptation capital</strong> (MacDonald, p. 2016) and <strong>spatial AI infrastructure</strong> (Kwan) sit in private corporate hands, what real leverage do public geographers have to do <em>“what must be done”</em>?
-              </p>
-            </div>
-
-            <div class="final-box">
-              <span class="q-badge">For Your Own Research</span>
-              <h3>Check Your Next Blind Spot</h3>
-              <p class="final-q">
-                Looking at your own thesis—or a new space you think geography must study over the next decade—where do you need <strong>AI &amp; speed</strong>, and where do you need <strong>Kwan’s reflexivity</strong> or <strong>MacDonald’s justice lens</strong>?
-              </p>
+          <!-- Initial State: Yes / No Prompt -->
+          <div class="closing-stage" id="closingPromptStage">
+            <span class="q-badge">Time Check · GEOG 610</span>
+            <h2 class="question-prompt">Do you still have time for one more?</h2>
+            <div class="choice-row">
+              <button class="choice-btn choice-btn-primary" id="choiceYesBtn">Yes — One More Question</button>
+              <button class="choice-btn" id="choiceNoBtn">No — Final Wrap-Up</button>
             </div>
           </div>
+
+          <!-- Branch A (Yes): Backup Q4 -->
+          <div class="closing-stage" id="closingBackupStage" hidden>
+            <div class="stage-topbar">
+              <span class="q-badge">Backup Q4 · Double Privatization</span>
+              <button class="chrome-btn" data-reset-closing>↺ Back</button>
+            </div>
+            <h2 class="question-prompt">Capital Meets Code</h2>
+            <p class="question-sub closing-sub">
+              AI, Earth Observation, and simulated worlds are not weightless—they run on private capital, cloud GPUs, energy, and water. When both <strong>adaptation capital</strong> (MacDonald, p. 2016) and <strong>spatial AI infrastructure</strong> (Kwan) sit in private corporate hands, what real leverage do public geographers have to do <em>“what must be done”</em>?
+            </p>
+            <div class="choice-row">
+              <button class="choice-btn choice-btn-primary" id="finishAfterBackupBtn">Proceed to Final &amp; Thank You →</button>
+            </div>
+          </div>
+
+          <!-- Branch B (No or after Backup): Final Question + Thank You + GitHub Promo -->
+          <div class="closing-stage" id="closingFinalStage" hidden>
+            <div class="stage-topbar">
+              <span class="q-badge">Final Wrap-Up · GEOG 610</span>
+              <button class="chrome-btn" data-reset-closing>↺ Back</button>
+            </div>
+
+            <div class="final-wrap-grid">
+              <div class="final-box">
+                <span class="section-tag">For Your Own Research</span>
+                <h3>What Is the Future of Geography?</h3>
+                <p class="final-q">
+                  In your own thesis—or a new space you think geography must study over the next decade—where do you need <strong>AI &amp; speed</strong>, and where do you need <strong>Kwan’s reflexivity</strong> or <strong>MacDonald’s justice lens</strong>?
+                </p>
+                <div class="thank-you-line">Thank you!</div>
+              </div>
+
+              <div class="promo-card">
+                <span class="section-tag">More Projects</span>
+                <h3>Looking for more vibe-coded stuff?</h3>
+                <p>Explore my Earth Observation tools, campus simulators, &amp; spatial experiments on GitHub.</p>
+                <div class="jev-qr-row promo-qr-row">
+                  <img
+                    class="jev-qr-img"
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;data=https%3A%2F%2Fgithub.com%2Fjz0204"
+                    alt="QR code to Jinyu Zhou GitHub profile"
+                  />
+                  <div class="jev-qr-meta">
+                    <strong>Jinyu Zhou</strong>
+                    <a href="https://github.com/jz0204" target="_blank" rel="noopener" class="mono-link">github.com/jz0204 ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -635,6 +675,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
