@@ -840,7 +840,11 @@ h1, h2, h3 {
   color: var(--accent-vermilion);
 }
 
-/* Slide 10: Static Campus Simulator Screenshots */
+/* Slide 10: Static Campus Simulator Screenshot */
+.single-screenshot-wrap {
+  margin-bottom: 1rem;
+}
+
 .screenshot-frame {
   width: 100%;
   max-height: 41vh;
@@ -850,9 +854,13 @@ h1, h2, h3 {
   align-items: center;
 }
 
+.screenshot-frame-wide {
+  max-height: 44vh;
+}
+
 .screenshot-frame img {
   width: 100%;
-  max-height: 41vh;
+  max-height: 44vh;
   object-fit: contain;
   display: block;
 }
