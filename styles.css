@@ -1247,27 +1247,49 @@ h1, h2, h3 {
 
 /* Slide 14: Closing Decision Branch */
 .closing-layout {
-  max-width: 62rem;
+  max-width: 68rem;
+}
+
+.closing-prompt-card,
+.closing-backup-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-hairline);
+  border-top: 3px solid var(--accent-cobalt);
+  padding: 2.5rem 2.8rem;
+  max-width: 54rem;
+  margin: auto;
+}
+
+.closing-ask-title {
+  margin-bottom: 0.75rem;
+}
+
+.closing-ask-sub {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 56ch;
 }
 
 .choice-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1.8rem;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
 }
 
 .choice-btn {
-  background: var(--bg-card);
+  background: var(--bg-paper);
   border: 1px solid var(--ink-primary);
   border-radius: 3px;
-  padding: 0.8rem 1.5rem;
+  padding: 0.78rem 1.45rem;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 500;
   color: var(--ink-primary);
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .choice-btn:hover {
@@ -1288,54 +1310,84 @@ h1, h2, h3 {
 .stage-topbar {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.stage-topbar .q-badge {
+  margin-bottom: 0;
 }
 
 .closing-sub {
   max-width: 66ch;
 }
 
-.final-wrap-grid {
+.final-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 13rem;
+  grid-template-columns: 1.42fr 0.58fr;
   gap: 1rem;
-  margin-top: 1rem;
+  align-items: stretch;
 }
 
-.final-box, .project-showcase, .promo-card {
+.final-wrap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13.5rem;
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: stretch;
+}
+
+.final-box, .thank-you-panel, .project-showcase, .promo-card {
   background: var(--bg-card);
   border: 1px solid var(--rule-hairline);
 }
 
 .final-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
   padding: 1.15rem 1.4rem;
-  border-top: 3px solid var(--accent-cobalt);
+  border-left: 3px solid var(--accent-cobalt);
 }
 
 .final-box h3 {
-  font-size: 1.85rem;
+  font-size: 1.65rem;
   margin-bottom: 0.35rem;
 }
 
 .final-q {
   margin: 0;
-  max-width: 72ch;
-  font-size: 0.98rem;
-  line-height: 1.5;
+  max-width: 68ch;
+  font-size: 0.94rem;
+  line-height: 1.48;
   color: var(--ink-secondary);
+}
+
+.thank-you-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.15rem 1.4rem;
+  border-top: 3px solid var(--ink-primary);
 }
 
 .thank-you-line {
   font-family: var(--font-serif);
-  font-size: 1.85rem;
+  font-size: 2.55rem;
   font-weight: 500;
-  white-space: nowrap;
+  line-height: 1.05;
   color: var(--ink-primary);
+  margin-bottom: 0.45rem;
+}
+
+.thank-you-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.project-showcase {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .project-showcase-head {
@@ -1343,26 +1395,42 @@ h1, h2, h3 {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.7rem 0.85rem;
+  padding: 0.75rem 1rem 0.55rem;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.showcase-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .project-showcase-head h3 {
-  font-size: 1.3rem;
+  font-size: 1.22rem;
+}
+
+.showcase-sub {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
 }
 
 .project-reel {
-  --project-gap: 0.65rem;
+  --project-gap: 0.8rem;
   overflow: hidden;
-  padding: 0 0.85rem 0.75rem;
+  padding: 0.85rem 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
 
 .project-reel-track {
   display: flex;
   width: max-content;
-  animation: project-reel-scroll 26s linear infinite;
+  animation: project-reel-scroll 28s linear infinite;
 }
 
-.project-reel.is-paused .project-reel-track {
+.project-reel.is-paused .project-reel-track,
+.project-reel:hover .project-reel-track {
   animation-play-state: paused;
 }
 
@@ -1375,20 +1443,31 @@ h1, h2, h3 {
 }
 
 .project-reel-group li {
-  width: clamp(14rem, 31vw, 23rem);
-  background: var(--bg-surface);
+  width: clamp(12.5rem, 18.5vw, 17.5rem);
+  background: var(--bg-paper);
+  border: 1px solid var(--rule-hairline);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project-reel-group li:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-cobalt);
 }
 
 .project-reel-group img {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .project-reel-group span {
   display: block;
-  padding: 0.48rem 0.65rem;
-  font-size: 0.88rem;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  border-top: 1px solid var(--rule-hairline);
 }
 
 @keyframes project-reel-scroll {
@@ -1396,18 +1475,38 @@ h1, h2, h3 {
 }
 
 .promo-card {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 0.45rem;
-  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.9rem;
   text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.promo-card:hover {
+  border-color: var(--accent-cobalt);
+  background: var(--bg-surface);
+}
+
+.promo-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-cobalt);
+}
+
+.promo-qr-frame {
+  background: #FFFFFF;
+  border: 1px solid var(--rule-hairline);
+  padding: 0.4rem;
 }
 
 .promo-card img {
   display: block;
-  width: min(100%, 10.75rem);
-  height: auto;
+  width: 8.8rem;
+  height: 8.8rem;
+  image-rendering: pixelated;
 }
 
 @media (prefers-reduced-motion: reduce), print {
@@ -1513,7 +1612,9 @@ h1, h2, h3 {
   .demo-grid,
   .demo-reflections,
   .chat-meme-layout,
-  .closing-split {
+  .closing-split,
+  .final-hero,
+  .final-wrap-grid {
     grid-template-columns: 1fr;
   }
   .reading-row {

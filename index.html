@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <div class="deck-shell" id="deckShell">
@@ -621,9 +621,12 @@
         <div class="slide-inner closing-layout">
 
           <!-- Initial State: Yes / No Prompt -->
-          <div class="closing-stage" id="closingPromptStage">
+          <div class="closing-stage closing-prompt-card" id="closingPromptStage">
             <span class="q-badge">Time Check · GEOG 610</span>
-            <h2 class="question-prompt">Do you still have time for one more?</h2>
+            <h2 class="question-prompt closing-ask-title">Do you still have time for one more?</h2>
+            <p class="closing-ask-sub">
+              One optional synthesis question connecting MacDonald’s capital critique and Kwan’s data infrastructure—or jump straight to our final wrap-up.
+            </p>
             <div class="choice-row">
               <button class="choice-btn choice-btn-primary" id="choiceYesBtn">Yes — One More Question</button>
               <button class="choice-btn" id="choiceNoBtn">No — Final Wrap-Up</button>
@@ -631,7 +634,7 @@
           </div>
 
           <!-- Branch A (Yes): Backup Q4 -->
-          <div class="closing-stage" id="closingBackupStage" hidden>
+          <div class="closing-stage closing-backup-card" id="closingBackupStage" hidden>
             <div class="stage-topbar">
               <span class="q-badge">Backup Q4 · Double Privatization</span>
               <button class="chrome-btn" data-reset-closing>↺ Back</button>
@@ -645,50 +648,57 @@
             </div>
           </div>
 
-          <!-- Branch B (No or after Backup): Final Question + Thank You + GitHub Promo -->
+          <!-- Branch B (No or after Backup): Final Question + Thank You + Selected Projects + GitHub QR -->
           <div class="closing-stage" id="closingFinalStage" hidden>
             <div class="stage-topbar">
               <span class="q-badge">Final Wrap-Up · GEOG 610</span>
               <button class="chrome-btn" data-reset-closing>↺ Back</button>
             </div>
 
-            <div class="final-box">
-              <div>
+            <div class="final-hero">
+              <div class="final-box">
+                <span class="section-tag">For Your Own Research</span>
                 <h3>What Is the Future of Geography?</h3>
                 <p class="final-q">
                   In your own thesis—or a new space you think geography must study over the next decade—where do you need <strong>AI &amp; speed</strong>, and where do you need <strong>Kwan’s reflexivity</strong> or <strong>MacDonald’s justice lens</strong>?
                 </p>
               </div>
-              <div class="thank-you-line">Thank you!</div>
+              <div class="thank-you-panel">
+                <div class="thank-you-line">Thank you.</div>
+                <div class="thank-you-meta">Jinyu Zhou · GEOG 610 Week 15</div>
+              </div>
             </div>
 
             <div class="final-wrap-grid">
               <section class="project-showcase" aria-labelledby="projectShowcaseTitle">
                 <div class="project-showcase-head">
-                  <h3 id="projectShowcaseTitle">Selected Projects</h3>
+                  <div class="showcase-title-group">
+                    <h3 id="projectShowcaseTitle">More Vibe-Coded Spatial Projects</h3>
+                    <span class="showcase-sub">Maps, Earth Observation, simulations &amp; browser games</span>
+                  </div>
                   <button class="chrome-btn" id="projectPlaybackBtn" aria-controls="projectReel">Pause</button>
                 </div>
                 <div class="project-reel" id="projectReel" role="region" aria-label="Project previews" tabindex="0">
                   <div class="project-reel-track">
                     <ul class="project-reel-group" role="list">
                       <li>
-                        <img src="assets/showcase/shanhe-atlas.webp" width="800" height="450" alt="" loading="lazy" />
+                        <img src="assets/showcase/shanhe-atlas.webp" width="800" height="450" alt="Shanhe Atlas interactive historical map" loading="lazy" />
                         <span>Shanhe Atlas · 山河</span>
                       </li>
                       <li>
-                        <img src="assets/showcase/jev-stac.webp" width="800" height="450" alt="" loading="lazy" />
+                        <img src="assets/showcase/jev-stac.webp" width="800" height="450" alt="Jev STAC Explorer satellite catalog app" loading="lazy" />
                         <span>Jev STAC Explorer</span>
                       </li>
                       <li>
-                        <img src="assets/showcase/aggieland.webp" width="800" height="450" alt="" loading="lazy" />
+                        <img src="assets/showcase/aggieland.webp" width="800" height="450" alt="Aggieland Campus Simulator" loading="lazy" />
                         <span>Aggieland Campus Simulator</span>
                       </li>
                       <li>
-                        <img src="assets/showcase/tidal-duel.webp" width="800" height="450" alt="" loading="lazy" />
+                        <img src="assets/showcase/tidal-duel.webp" width="800" height="450" alt="Tidal Duel browser game" loading="lazy" />
                         <span>Tidal Duel · 潮汐决斗</span>
                       </li>
                       <li>
-                        <img src="assets/showcase/zombie-rush.webp" width="800" height="450" alt="" loading="lazy" />
+                        <img src="assets/showcase/zombie-rush.webp" width="800" height="450" alt="Zombie Rush browser game" loading="lazy" />
                         <span>Zombie Rush · 最后防线</span>
                       </li>
                     </ul>
@@ -697,7 +707,10 @@
               </section>
 
               <a class="promo-card" href="https://github.com/jz0204" target="_blank" rel="noopener">
-                <img src="assets/showcase/github-qr.png" width="296" height="296" alt="Scan to open Jinyu Zhou’s GitHub profile" loading="lazy" />
+                <span class="promo-kicker">Explore More</span>
+                <div class="promo-qr-frame">
+                  <img src="assets/showcase/github-qr.png" width="296" height="296" alt="Scan to open Jinyu Zhou’s GitHub profile" loading="lazy" />
+                </div>
                 <span class="mono-link">github.com/jz0204 ↗</span>
               </a>
             </div>
