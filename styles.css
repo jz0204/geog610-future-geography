@@ -881,29 +881,36 @@ h1, h2, h3 {
   color: var(--accent-vermilion);
 }
 
-/* Slide 10: Static Campus Simulator Screenshot */
-.single-screenshot-wrap {
+/* Slide 10: Multi-Campus Simulator Gallery */
+.campus-gallery {
+  display: grid;
+  grid-template-columns: 1.45fr 0.78fr 0.78fr;
+  gap: 1rem;
   margin-bottom: 1rem;
+  align-items: stretch;
 }
 
 .screenshot-frame {
   width: 100%;
-  max-height: 41vh;
+  height: clamp(210px, 37vh, 480px);
   background: #141923;
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
 
-.screenshot-frame-wide {
-  max-height: 44vh;
-}
-
-.screenshot-frame img {
+.gallery-frame img {
   width: 100%;
-  max-height: 44vh;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
+}
+
+.campus-card-wide .gallery-frame img {
+  object-fit: contain;
+  background: #235899;
 }
 
 /* Slide 11: Promo Video Stage */
@@ -1420,6 +1427,7 @@ h1, h2, h3 {
   .q1-split,
   .reflexivity-grid,
   .jev-live-grid,
+  .campus-gallery,
   .demo-grid,
   .demo-reflections,
   .chat-meme-layout,
