@@ -54,6 +54,11 @@
     chromeSection.textContent = activeSlide.dataset.section || '';
     footerTitle.textContent = activeSlide.dataset.title || '';
     history.replaceState(null, '', `#slide-${currentIndex + 1}`);
+
+    // Start or pause Slide 4 automatic animation loop based on visibility
+    if (typeof syncKwanAutoLoop === 'function') {
+      syncKwanAutoLoop(activeSlide.querySelector('#kwanSvg') !== null);
+    }
   }
 
   function nextStep() {
@@ -186,11 +191,23 @@
   });
 
   // ==========================================================
-  // Slide 4: Interactive Kwan (2016) Figures 1–2 Cell-Tower SVG
+  // Slide 4: Interactive & Auto-Playing Kwan (2016) Figs 1–2 SVG
   // ==========================================================
   const kwanLayer = document.getElementById('kwanDynamicLayer');
   const kwanReadout = document.getElementById('kwanReadout');
+  const kwanAutoBtn = document.getElementById('kwanAutoBtn');
   const kwanState = { tower: 'set1', mode: 'direct' };
+
+  const kwanSequence = [
+    { tower: 'set1', mode: 'direct' },
+    { tower: 'set1', mode: 'snap' },
+    { tower: 'set2', mode: 'direct' },
+    { tower: 'set2', mode: 'snap' },
+    { tower: 'set1', mode: 'pingpong' },
+  ];
+  let kwanSeqIdx = 0;
+  let kwanAutoEnabled = true;
+  let kwanAutoTimer = null;
 
   const towerConfigs = {
     set1: {
@@ -202,6 +219,7 @@
         { x: 372, y: 58, name: 'Tower 1C' },
       ],
       snapPoints: '92,58 92,140 116,140 116,195 230,195 230,222 268,222 268,85 372,85 372,58',
+      snapPathD: 'M 92 58 L 92 140 L 116 140 L 116 195 L 230 195 L 230 222 L 268 222 L 268 85 L 372 85 L 372 58',
     },
     set2: {
       color: '#1F6B52',
@@ -212,29 +230,52 @@
         { x: 382, y: 188, name: 'Tower 2C' },
       ],
       snapPoints: '76,188 76,140 192,140 192,88 268,88 268,195 382,195 382,188',
+      snapPathD: 'M 76 188 L 76 140 L 192 140 L 192 88 L 268 88 L 268 195 L 382 195 L 382 188',
     },
   };
 
+  function syncKwanButtons() {
+    document.querySelectorAll('[data-tower]').forEach((b) => {
+      b.classList.toggle('is-selected', b.dataset.tower === kwanState.tower);
+    });
+    document.querySelectorAll('[data-mode]').forEach((b) => {
+      b.classList.toggle('is-selected', b.dataset.mode === kwanState.mode);
+    });
+    if (kwanAutoBtn) {
+      kwanAutoBtn.classList.toggle('is-selected', kwanAutoEnabled);
+      kwanAutoBtn.textContent = kwanAutoEnabled ? 'Auto: On' : 'Auto: Off';
+    }
+  }
+
   function renderKwanDiagram() {
     if (!kwanLayer) return;
+    syncKwanButtons();
     const cfg = towerConfigs[kwanState.tower];
     const markerId = kwanState.tower === 'set1' ? 'arrowSet1' : 'arrowSet2';
     const [t1, t2, t3] = cfg.towers;
     let svgHtml = '';
 
-    // Draw towers
-    cfg.towers.forEach((t) => {
+    // Draw towers with subtle pulsing radar ring
+    cfg.towers.forEach((t, idx) => {
       svgHtml += `
+        <circle cx="${t.x}" cy="${t.y}" r="10" fill="none" stroke="${cfg.color}" stroke-width="1.5"
+          class="kwan-tower-pulse" style="animation-delay: ${idx * 0.4}s" />
         <circle cx="${t.x}" cy="${t.y}" r="6" fill="${cfg.color}" />
-        <circle cx="${t.x}" cy="${t.y}" r="12" fill="none" stroke="${cfg.color}" stroke-opacity="0.28" />
         <text x="${t.x}" y="${t.y - 12}" text-anchor="middle" font-size="9.5" fill="${cfg.color}" font-family="JetBrains Mono, monospace">${t.name}</text>
       `;
     });
 
     if (kwanState.mode === 'direct') {
+      const d = `M ${t1.x} ${t1.y} L ${t2.x} ${t2.y} L ${t3.x} ${t3.y}`;
       svgHtml += `
-        <polyline points="${t1.x},${t1.y} ${t2.x},${t2.y} ${t3.x},${t3.y}"
-          fill="none" stroke="${cfg.color}" stroke-width="2.5" marker-end="url(#${markerId})" />
+        <path d="${d}" fill="none" stroke="${cfg.color}" stroke-width="2.6"
+          class="kwan-path-draw" marker-end="url(#${markerId})" />
+        <circle r="4.5" fill="${cfg.color}">
+          <animateMotion dur="2.4s" repeatCount="indefinite" path="${d}" />
+        </circle>
+        <circle r="4.5" fill="#121821">
+          <animateMotion dur="2.4s" repeatCount="indefinite" path="M 58 140 L 396 140" />
+        </circle>
       `;
       kwanReadout.innerHTML = `
         <span><strong>Config:</strong> ${cfg.label} · Direct Tower-to-Tower</span>
@@ -242,8 +283,14 @@
       `;
     } else if (kwanState.mode === 'snap') {
       svgHtml += `
-        <polyline points="${cfg.snapPoints}"
-          fill="none" stroke="${cfg.color}" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#${markerId})" />
+        <path d="${cfg.snapPathD}" fill="none" stroke="${cfg.color}" stroke-width="2.6"
+          stroke-dasharray="7 5" class="kwan-path-flow" marker-end="url(#${markerId})" />
+        <circle r="4.5" fill="${cfg.color}">
+          <animateMotion dur="2.8s" repeatCount="indefinite" path="${cfg.snapPathD}" />
+        </circle>
+        <circle r="4.5" fill="#121821">
+          <animateMotion dur="2.8s" repeatCount="indefinite" path="M 58 140 L 396 140" />
+        </circle>
       `;
       kwanReadout.innerHTML = `
         <span><strong>Config:</strong> ${cfg.label} · Snapped to Street Grid</span>
@@ -251,11 +298,15 @@
       `;
     } else {
       // Ping-pong oscillation between t1 and t2 while user is stationary
+      const bouncePath = `M ${t1.x} ${t1.y} L ${t2.x} ${t2.y} L ${t1.x} ${t1.y}`;
       svgHtml += `
-        <circle cx="160" cy="140" r="5" fill="#1E4D7B" />
-        <text x="160" y="160" text-anchor="middle" font-size="9.5" fill="#1E4D7B" font-family="Inter, sans-serif">Stationary user</text>
-        <polyline points="${t1.x},${t1.y} ${t2.x},${t2.y} ${t1.x},${t1.y} ${t2.x},${t2.y}"
-          fill="none" stroke="${cfg.color}" stroke-width="2.2" stroke-dasharray="4 3" />
+        <circle cx="160" cy="140" r="5.5" fill="#1E4D7B" />
+        <text x="160" y="160" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E4D7B" font-family="Inter, sans-serif">Stationary user</text>
+        <path d="${bouncePath}" fill="none" stroke="${cfg.color}" stroke-width="2.2"
+          stroke-dasharray="5 4" class="kwan-path-flow" />
+        <circle r="5" fill="${cfg.color}">
+          <animateMotion dur="1.4s" repeatCount="indefinite" path="${bouncePath}" />
+        </circle>
       `;
       kwanReadout.innerHTML = `
         <span><strong>Config:</strong> ${cfg.label} · Overlapping Signal Ping-Pong</span>
@@ -266,18 +317,34 @@
     kwanLayer.innerHTML = svgHtml;
   }
 
+  function syncKwanAutoLoop(isSlide4Active) {
+    if (kwanAutoTimer) {
+      clearInterval(kwanAutoTimer);
+      kwanAutoTimer = null;
+    }
+    if (isSlide4Active && kwanAutoEnabled) {
+      kwanAutoTimer = setInterval(() => {
+        kwanSeqIdx = (kwanSeqIdx + 1) % kwanSequence.length;
+        kwanState.tower = kwanSequence[kwanSeqIdx].tower;
+        kwanState.mode = kwanSequence[kwanSeqIdx].mode;
+        renderKwanDiagram();
+      }, 3400);
+    }
+  }
+
   document.querySelectorAll('.svg-controls .ctrl-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (btn.dataset.tower) {
-        kwanState.tower = btn.dataset.tower;
-        document.querySelectorAll('[data-tower]').forEach((b) => b.classList.remove('is-selected'));
-        btn.classList.add('is-selected');
+      if (btn.id === 'kwanAutoBtn') {
+        kwanAutoEnabled = !kwanAutoEnabled;
+        syncKwanButtons();
+        syncKwanAutoLoop(slides[currentIndex]?.querySelector('#kwanSvg') !== null);
+        return;
       }
-      if (btn.dataset.mode) {
-        kwanState.mode = btn.dataset.mode;
-        document.querySelectorAll('[data-mode]').forEach((b) => b.classList.remove('is-selected'));
-        btn.classList.add('is-selected');
-      }
+      // Manual selection pauses auto-cycle so speaker can point to a specific case
+      kwanAutoEnabled = false;
+      syncKwanAutoLoop(false);
+      if (btn.dataset.tower) kwanState.tower = btn.dataset.tower;
+      if (btn.dataset.mode) kwanState.mode = btn.dataset.mode;
       renderKwanDiagram();
     });
   });

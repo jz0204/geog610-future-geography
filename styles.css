@@ -425,6 +425,35 @@ h1, h2, h3 {
   display: block;
 }
 
+@keyframes kwanPulse {
+  0% { r: 7; opacity: 0.7; }
+  100% { r: 22; opacity: 0; }
+}
+
+@keyframes kwanDraw {
+  0% { stroke-dashoffset: 900; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes kwanFlow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.kwan-tower-pulse {
+  animation: kwanPulse 2s ease-out infinite;
+}
+
+.kwan-path-draw {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: kwanDraw 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.kwan-path-flow {
+  animation: kwanFlow 1s linear infinite;
+}
+
 .svg-readout {
   margin-top: 0.65rem;
   display: flex;
